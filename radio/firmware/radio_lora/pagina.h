@@ -250,7 +250,7 @@ function verMenu(v) {                      // v: "main", "online" o null (chat)
   $("vOnline").style.display = v == "online" ? "" : "none";
   clearTimeout(tRed); clearTimeout(tScan);
   if (v) leerRed();
-  if (v == "online") escanear(false);
+  if (v == "online") escanear(true);
 }
 async function leerRed() {
   try { red = await (await fetch("/red")).json(); pintarRed(); } catch (e) {}
@@ -291,6 +291,9 @@ async function escanear(nuevo) {
         $("claveBox").style.display = ""; $("clave").value = ""; $("clave").style.display = n.seg ? "" : "none"; if (n.seg) $("clave").focus(); };
       box.append(b);
     });
+    const nota = document.createElement("div"); nota.className = "nota";
+    nota.textContent = "¿No aparece tu red? La radio solo ve redes de 2.4 GHz. Prueba con el hotspot de tu celular (Android: banda 2.4 GHz · iPhone: Maximizar compatibilidad).";
+    box.append(nota);
   } catch (e) { tScan = setTimeout(() => escanear(false), 2000); }
 }
 $("menuBtn").onclick = () => verMenu("main");

@@ -886,22 +886,41 @@ void apiRed() {
 }
 // Busca redes WiFi (en segundo plano): {"listo":false} o {"listo":true,"redes":[...]}
 void apiEscanear() {
+  // Mientras intenta conectarse a una red que no encuentra, el ESP32 no puede buscar redes:
+  // se pausa ese intento durante la búsqueda y se retoma al terminar.
+  static bool pausado = false;
+  static uint32_t inicio = 0;
   int n = WiFi.scanComplete();
-  if (n == WIFI_SCAN_FAILED || (n >= 0 && server.arg("nuevo") == "1")) {
+  bool nuevo = server.arg("nuevo") == "1";
+  if (n == WIFI_SCAN_FAILED || (n >= 0 && nuevo) || (n == WIFI_SCAN_RUNNING && millis() - inicio > 12000)) {
+    if (modoOnline && !online()) {
+      WiFi.setAutoReconnect(false);
+      WiFi.disconnect(false, false);
+      pausado = true;
+      delay(150);
+    }
     WiFi.scanDelete();
-    WiFi.scanNetworks(true);
+    WiFi.scanNetworks(true, true);                 // en segundo plano, incluye redes ocultas
+    inicio = millis();
     n = WIFI_SCAN_RUNNING;
   }
   if (n < 0) { server.send(200, "application/json", "{\"listo\":false}"); return; }
   String j = "{\"listo\":true,\"redes\":[";
   int k = 0;
-  for (int i = 0; i < n && k < 20; i++) {
-    if (WiFi.SSID(i).isEmpty()) continue;
+  for (int i = 0; i < n && k < 25; i++) {
+    String nombre = WiFi.SSID(i);
+    if (nombre.isEmpty()) nombre = "(red oculta)";
     if (k++) j += ",";
-    j += "{\"s\":\"" + jsonEsc(WiFi.SSID(i)) + "\",\"r\":" + String(WiFi.RSSI(i)) +
+    j += "{\"s\":\"" + jsonEsc(nombre) + "\",\"r\":" + String(WiFi.RSSI(i)) +
          ",\"seg\":" + String(WiFi.encryptionType(i) != WIFI_AUTH_OPEN ? "true" : "false") + "}";
   }
   server.send(200, "application/json", j + "]}");
+  Serial.printf("[WIFI] Búsqueda: %d redes de 2.4 GHz encontradas\n", n);
+  for (int i = 0; i < n && i < 25; i++) Serial.printf("   %s  (%d dBm)\n", WiFi.SSID(i).c_str(), WiFi.RSSI(i));
+  if (pausado) {                                   // retomar la conexión guardada
+    pausado = false;
+    if (modoOnline && redSsid.length()) { WiFi.setAutoReconnect(true); WiFi.begin(redSsid.c_str(), redClave.c_str()); }
+  }
 }
 void apiModo() {
   if (server.arg("m") == "offline") ponerOffline();
