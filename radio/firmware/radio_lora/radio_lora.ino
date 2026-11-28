@@ -94,6 +94,7 @@ const char* TOPIC_PREFIX = "panarepara-radio-acbdcce2";  // prefijo MQTT único 
 // 2) LIBRERÍAS
 // ---------------------------------------------------------------------------
 #include <WiFi.h>
+#include <WiFiClientSecure.h>
 #include <esp_now.h>
 #include <esp_wifi.h>
 #include <WebServer.h>
@@ -180,7 +181,22 @@ uint32_t loraDesde = 0;
 String lineaLora;
 
 WiFiClient net;
+WiFiClientSecure netTls;                       // respaldo: MQTT cifrado en el puerto 8883
 PubSubClient mqtt(net);
+uint8_t wifiRazon = 0;                         // último motivo de desconexión del router
+String webDiag = "";                           // por qué no conecta con la web (se ve en el menú)
+// Motivo de desconexión del WiFi en palabras (códigos de ESP-IDF)
+String razonWifi(uint8_t r) {
+  switch (r) {
+    case 0: return "";
+    case 2: case 15: case 202: case 204: return "clave incorrecta";
+    case 201: return "no se encuentra la red (¿es de 5 GHz o está lejos?)";
+    case 210: case 211: return "la seguridad de la red no es compatible";
+    case 212: return "señal muy débil";
+    case 203: case 205: return "el router rechazó la conexión";
+    default: return "desconectado (código " + String(r) + ")";
+  }
+}
 String T(const char* s) { return String(TOPIC_PREFIX) + "/" + s; }
 // ---- Buzzer: SOS recibido = pitido intermitente 30 s (toque corto en BOOT lo calla);
 // mensaje recibido = 1 pitido; SOS enviado = 3 pitidos ----
@@ -849,11 +865,13 @@ void apiSosVisto() { sosDe = 0; version++; server.send(200, "text/plain", "ok");
 // --- Menú: modo sin internet / con internet ---
 // Estado de la red: {"modo":"online|offline","ssid":"...","estado":"...","ip":"...","canal":6,"web":true}
 void apiRed() {
+  String rz = razonWifi(wifiRazon);
   String est = !modoOnline ? "offline" : WiFi.status() == WL_CONNECTED ? "conectado" :
-               WiFi.status() == WL_CONNECT_FAILED ? "clave" : WiFi.status() == WL_NO_SSID_AVAIL ? "noRed" : "conectando";
+               rz.startsWith("clave") ? "clave" : rz.startsWith("no se encuentra") ? "noRed" : "conectando";
   String j = "{\"modo\":\"" + String(modoOnline ? "online" : "offline") + "\",\"ssid\":\"" + jsonEsc(redSsid) +
              "\",\"estado\":\"" + est + "\",\"ip\":\"" + (online() ? WiFi.localIP().toString() : String("")) +
-             "\",\"canal\":" + String(canalActual) + ",\"web\":" + String(mqtt.connected() ? "true" : "false") + "}";
+             "\",\"canal\":" + String(canalActual) + ",\"web\":" + String(mqtt.connected() ? "true" : "false") +
+             ",\"razon\":\"" + jsonEsc(rz) + "\",\"webDiag\":\"" + jsonEsc(webDiag) + "\"}";
   server.sendHeader("Cache-Control", "no-store");
   server.send(200, "application/json", j);
 }
@@ -982,13 +1000,33 @@ void mqttLoop() {
   if (!online()) return;
   if (!mqtt.connected()) {
     static uint32_t intento = 0;
+    static uint8_t fallos = 0;
     if (millis() - intento < 5000) return;
     intento = millis();
-    String id = "radio-" + String((uint32_t)ESP.getEfuseMac(), HEX);
-    if (!mqtt.connect(id.c_str(), T("estado").c_str(), 0, true, "{\"base\":false}")) return;
+    // 1) ¿Hay internet de verdad? (redes de universidad/hotel piden iniciar sesión antes)
+    IPAddress ipBroker;
+    if (!WiFi.hostByName(MQTT_HOST, ipBroker)) {
+      webDiag = "conectada al WiFi pero sin internet (la red puede pedir iniciar sesión)";
+      Serial.println("!! WEB: " + webDiag);
+      return;
+    }
+    // 2) Alterna puerto 1883 (normal) y 8883 (cifrado) por si la red bloquea uno de los dos
+    bool tls = (fallos / 2) % 2 == 1;
+    int puerto = tls ? 8883 : MQTT_PORT;
+    if (tls) { netTls.setInsecure(); mqtt.setClient(netTls); } else mqtt.setClient(net);
+    mqtt.setServer(MQTT_HOST, puerto);
+    String id = "radio-" + String((uint32_t)ESP.getEfuseMac(), HEX) + "-" + String(EQUIPO);
+    if (!mqtt.connect(id.c_str(), T("estado").c_str(), 0, true, "{\"base\":false}")) {
+      fallos++;
+      webDiag = fallos >= 4 ? "la red bloquea el servidor MQTT (puertos 1883 y 8883); prueba con los datos del celular"
+                            : "no responde el servidor MQTT (puerto " + String(puerto) + ", código " + String(mqtt.state()) + ")";
+      Serial.println("!! WEB: " + webDiag);
+      return;
+    }
+    fallos = 0; webDiag = "";
+    Serial.printf("MQTT conectado (puerto %d)\n", puerto);
     mqtt.subscribe(T("web/msg").c_str());
     mqtt.subscribe(T("web/sos").c_str());
-    Serial.println("MQTT conectado");
     firmaAnt = 0;                                  // recién conectado: publicar el historial
   }
   mqtt.loop();
@@ -1050,7 +1088,7 @@ void ponerOffline() {
 
 // Pasa a modo CON internet con la red indicada
 void ponerOnline(const String& ssid, const String& clave) {
-  redSsid = ssid; redClave = clave; modoOnline = true;
+  redSsid = ssid; redClave = clave; modoOnline = true; wifiRazon = 0; webDiag = "";
   prefs.putString("ssid", ssid); prefs.putString("clave", clave); prefs.putBool("online", true);
   WiFi.setAutoReconnect(true);
   WiFi.disconnect(false, false);
@@ -1344,12 +1382,19 @@ void setup() {
   redClave    = prefs.getString("clave", "");
   canalActual = prefs.getUChar("canal", CANAL_WIFI);
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
+  mqtt.setSocketTimeout(5);                       // no bloquear mucho si el servidor no responde
+  netTls.setTimeout(5);
   mqtt.setCallback(onMqtt);
   mqtt.setBufferSize(8192);                       // espacio para el historial del chat
 
   // WiFi: red propia para el celular (+ conexión al router en modo con internet)
   WiFi.mode(WIFI_AP_STA);
-  WiFi.persistent(false);                         // la red la guardamos nosotros (Preferences)
+  WiFi.persistent(false);
+  WiFi.setMinSecurity(WIFI_AUTH_OPEN);            // acepta redes WPA/WPA2/WPA3 y abiertas
+  WiFi.onEvent([](WiFiEvent_t e, WiFiEventInfo_t info) {
+    if (e == ARDUINO_EVENT_WIFI_STA_DISCONNECTED) wifiRazon = info.wifi_sta_disconnected.reason;
+    else if (e == ARDUINO_EVENT_WIFI_STA_GOT_IP) wifiRazon = 0;
+  });                         // la red la guardamos nosotros (Preferences)
   String nombre = "Radio-" + String(EQUIPO);
   WiFi.softAP(nombre.c_str(), CLAVE_AP, canalActual);
   if (modoOnline && redSsid.length()) {
@@ -1423,6 +1468,9 @@ void loop() {
     ultimoInforme = millis();
     Serial.printf("[ENLACE] canal %d · LoRa: %s (%d dBm) · cercano: %s · internet: %s\n", canalActual,
                   loraVivo() ? "OK" : "sin señal", loraRssi, cerca() ? "OK" : "no", online() ? "sí" : "no");
+    if (modoOnline && !online())
+      Serial.printf("[WIFI] No conecta a \"%s\": %s\n", redSsid.c_str(), wifiRazon ? razonWifi(wifiRazon).c_str() : "buscando la red...");
+    else if (online() && !mqtt.connected() && webDiag.length()) Serial.println("[WEB] " + webDiag);
   }
 
   // ¿Se perdió el enlace cercano? avisar a la web

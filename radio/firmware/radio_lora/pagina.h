@@ -267,8 +267,8 @@ function pintarRed() {
                                 : red.ssid ? "Red guardada: “" + red.ssid + "”. Toca para conectarte o elegir otra." : "Conecta esta radio a una red WiFi para ver todo en www.panarepara.com/radio.";
   $("seguir").style.display = ""; $("seguir").textContent = "Continuar " + (on ? "con" : "sin") + " internet →";
   const e = $("estRed"), txt = { offline: "Modo sin internet" + (red.ssid ? " · red guardada: “" + red.ssid + "”" : ""),
-    conectando: "⏳ Conectando a “" + red.ssid + "”…", clave: "✕ Clave incorrecta para “" + red.ssid + "”",
-    noRed: "✕ No se encuentra la red “" + red.ssid + "”", conectado: "✓ Conectada a “" + red.ssid + "” · IP " + red.ip + " · canal " + red.canal + (red.web ? " · 🌐 enviando a la web" : " · conectando con la web…") };
+    conectando: "⏳ Conectando a “" + red.ssid + "”…" + (red.razon ? " · " + red.razon : ""), clave: "✕ Clave incorrecta para “" + red.ssid + "”",
+    noRed: "✕ No se encuentra la red “" + red.ssid + "”", conectado: "✓ Conectada a “" + red.ssid + "” · IP " + red.ip + " · canal " + red.canal + (red.web ? " · 🌐 enviando a la web" : red.webDiag ? " · ✕ Web: " + red.webDiag : " · conectando con la web…") };
   e.textContent = txt[red.estado] || red.estado;
   e.className = "estado" + (red.estado == "conectado" ? " ok" : red.estado == "clave" || red.estado == "noRed" ? " mal" : "");
   $("irChat").style.display = red.estado == "conectado" ? "" : "none";
