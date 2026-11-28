@@ -104,6 +104,7 @@ const char* TOPIC_PREFIX = "panarepara-radio-acbdcce2";  // prefijo MQTT único 
 #include "pagina.h"                        // la página del chat (HTML)
 #if USAR_PRESION
 #include <Wire.h>
+#include <esp_log.h>
 #endif
 #if USAR_DHT
 #include <DHT.h>                            // librería "DHT sensor library" (Adafruit)
@@ -314,8 +315,17 @@ void i2cEscribir(uint8_t reg, uint8_t v) { Wire.beginTransmission(baroDir); Wire
 bool baroIniciar() {
   const uint8_t pines[2][2] = {{21, 22}, {22, 21}};
   String vistos = "";
+  // ¿Las líneas están bien? Sin nada tirando de ellas, con pull-up deben leerse en HIGH
+  Wire.end();
+  pinMode(21, INPUT_PULLUP); pinMode(22, INPUT_PULLUP); delay(2);
+  bool sdaBajo = digitalRead(21) == LOW, sclBajo = digitalRead(22) == LOW;
+  if (sdaBajo || sclBajo) {
+    Wire.begin(21, 22);
+    baroDiag = String("la línea ") + (sdaBajo ? "SDA (D21)" : "SCL (D22)") + " está pegada a GND: revisa los cables del sensor de presión";
+    return false;
+  }
   for (int k = 0; k < 2; k++) {
-    Wire.end(); Wire.begin(pines[k][0], pines[k][1]); Wire.setClock(100000);
+    Wire.end(); Wire.begin(pines[k][0], pines[k][1]); Wire.setClock(100000); Wire.setTimeOut(20);
     for (uint8_t a = 0x76; a <= 0x77; a++) {
       if (!i2cHay(a)) continue;
       baroDir = a;
@@ -353,7 +363,6 @@ bool baroIniciar() {
       }
       vistos += " chip 0x" + String(id, HEX) + " en 0x" + String(a, HEX) + " (no es BMP/BME)";
     }
-    for (uint8_t a = 1; a < 127; a++) if (a != 0x76 && a != 0x77 && i2cHay(a)) vistos += " otro dispositivo en 0x" + String(a, HEX);
   }
   Wire.end(); Wire.begin(21, 22);
   baroDiag = vistos.length() ? "no reconocido:" + vistos
@@ -1273,8 +1282,9 @@ void manejarClima() {
 #if USAR_PRESION
   static uint32_t reintento = 0;
   static uint8_t fallos = 0;
-  if (!tipoBaro && millis() - reintento > 10000) {   // sin sensor: lo vuelve a buscar cada 10 s
-    reintento = millis();
+  static uint8_t busquedas = 1;                    // la primera fue al encender
+  if (!tipoBaro && busquedas < 6 && millis() - reintento > 60000) {   // sin sensor: lo busca cada 60 s, 5 veces
+    reintento = millis(); busquedas++;
     if (baroIniciar()) Serial.println("[PRESION] " + baroDiag);
     else Serial.println("!! Presión: " + baroDiag);
   }
@@ -1354,7 +1364,10 @@ void setup() {
   calibrarFuego();                                // ¡encender SIN llama cerca!
 #endif
 #if USAR_PRESION
+  esp_log_level_set("i2c.master", ESP_LOG_NONE);  // sin la lluvia de errores I2C en el Monitor
+  esp_log_level_set("i2c", ESP_LOG_NONE);
   Wire.begin(21, 22);                             // SDA = D21, SCL = D22
+  Wire.setTimeOut(20);
   if (baroIniciar()) Serial.println("Sensor de presión listo: " + baroDiag);
   else Serial.println("!! Presión: " + baroDiag);
 #endif
