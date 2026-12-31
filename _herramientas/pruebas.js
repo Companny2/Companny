@@ -112,7 +112,9 @@ const ok = (c, m) => { if (c) bien++; else { mal.push(m); console.log('  FALLO',
       ok(!v.length, `${e}: ${v.slice(0, 4).join(' | ')}`);
       if (axe && (w === 390 || w === 1366)) {
         await p.evaluate(axe);
-        const a = await p.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }).then(r => r.violations.map(v => v.id + ' x' + v.nodes.length + ' ' + v.nodes[0].target)));
+        // Contraste conocido y aceptado: el dueño eligió el verde claro con letras blancas en estos botones (31-dic-2026)
+        await p.evaluate(() => { window.VERDES = ['.nav-cta', '.hero-btn-wa', '.btn-wa-form', '.pill-wa', '.pill-map', '.tienda-comprar', '.resena-btn', '.buy'].filter(s => document.querySelector(s)).map(s => [s]); });
+        const a = await p.evaluate(() => window.axe.run({ include: [document], exclude: VERDES }, { resultTypes: ['violations'] }).then(r => r.violations.map(v => v.id + ' x' + v.nodes.length + ' ' + v.nodes[0].target)));
         ok(!a.length, `${e}: accesibilidad ${a.join(' | ')}`);
       }
       if (process.env.FOTOS && (w === 390 || w === 1366)) await p.screenshot({ path: path.join(process.env.FOTOS, `${l}-${x.replace(/ /g, '-')}-${w}.png`), fullPage: true });

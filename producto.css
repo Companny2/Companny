@@ -1,5 +1,5 @@
 /* Fichas de producto y páginas de contacto, en los cuatro idiomas */
-:root{--navy:#134b5f;--teal:#226077;--wa:#0e8543;--wa2:#0a6e37;--bg:#0a3140;--card:#ffffff;--text:#103845;--soft:#355c69;--border:#dbe4ec;}
+:root{--navy:#134b5f;--teal:#226077;--wa:#25d366;--wa2:#16b84e;--bg:#0a3140;--card:#ffffff;--text:#103845;--soft:#355c69;--border:#dbe4ec;}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Inter",system-ui,Arial,sans-serif;color:var(--text);
  background:radial-gradient(700px 500px at 15% 0,rgba(79,209,255,.15),transparent 60%),linear-gradient(135deg,#0a3140,#15576f);min-height:100vh;}

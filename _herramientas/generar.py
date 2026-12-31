@@ -118,7 +118,7 @@ def ficha(l, p, nombre, base):
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1).replace('</', '<\\/')}
 </script>
-<link rel="stylesheet" href="../../producto.css?v=2">
+<link rel="stylesheet" href="../../producto.css?v=3">
 </head>
 <body>
 <header class="top"><a class="marca" href="../" aria-label="{t['inicio']}">PANA<span class="accent">REPARA</span></a>{menu(l, sel)}</header>
@@ -147,8 +147,8 @@ def ficha_es(s, arch):
     rutas = {k: ruta_ficha(k, arch) for k in IDIOMAS}
     s = re.sub(r'<link rel="alternate" hreflang="[^>]*>\n', '', s)
     s = re.sub(r'(<link rel="canonical"[^>]*>\n)', lambda m: m[1] + hreflang(rutas) + '\n', s, count=1)
-    s = re.sub(r'<style>.*?</style>', '<link rel="stylesheet" href="../producto.css?v=2">', s, count=1, flags=re.S)
-    s = s.replace('producto.css?v=1"', 'producto.css?v=2"')
+    s = re.sub(r'<style>.*?</style>', '<link rel="stylesheet" href="../producto.css?v=3">', s, count=1, flags=re.S)
+    s = s.replace('producto.css?v=1"', 'producto.css?v=3"')
     sel = menu('es', {k: '../' + r for k, r in rutas.items()})
     s = re.sub(r'<(?:div|header) class="top">.*?</(?:div|header)>\n(?=<(?:div|main) class="wrap">)',
                lambda m: f'<header class="top"><a class="marca" href="../" aria-label="PanaRepara — inicio">PANA<span class="accent">REPARA</span></a>{sel}</header>\n', s, count=1, flags=re.S)
@@ -188,13 +188,13 @@ def contactos():
     # el logo iba incrustado en el HTML (el mismo archivo que contacto/logo.png)
     s = re.sub(r'<img class="logo" src="data:[^"]*"[^>]*>', '<img class="logo" src="logo.png" alt="Logo de PanaRepara" width="900" height="202">', s)
     if 'producto.css' not in s:
-        s = s.replace('<style>', '<link rel="stylesheet" href="../producto.css?v=2">\n<style>', 1)
+        s = s.replace('<style>', '<link rel="stylesheet" href="../producto.css?v=3">\n<style>', 1)
         s = s.replace('</body>', '<script src="../idioma.js?v=2" defer></script>\n</body>')
     s = s.replace('<div class="wrap">', '<main class="wrap">').replace('</div>\n<script', '</main>\n<script')
     s = re.sub(r'<body[^>]*>\n(?:<header.*?</header>\n)?', lambda m: '<body class="contacto">\n<header class="top solo-idioma">' + menu('es', {k: '../' + r for k, r in rutas.items()}) + '</header>\n', s, count=1, flags=re.S)
     s = re.sub(r'<link rel="alternate" hreflang="[^>]*>\n', '', s)
     s = re.sub(r'(<link rel="canonical"[^>]*>\n)', lambda m: m[1] + hreflang(rutas) + '\n', s, count=1)
-    s = s.replace('producto.css?v=1"', 'producto.css?v=2"')
+    s = s.replace('producto.css?v=1"', 'producto.css?v=3"')
     f.write_text(s, 'utf-8')
     for l, reglas in CONTACTO.items():
         x = s
