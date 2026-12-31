@@ -1,5 +1,5 @@
-/* Ajustes de las páginas en inglés, chino y japonés; se carga después de web5V2.css */
-.equipo-card::after{ content: "View details →"; }
+/* Ajustes de las páginas en inglés, chino y japonés, de la presentación de la portada y de los servicios; se carga después de web5V2.css */
+html:lang(en) .equipo-card::after{ content: "View details →"; }
 .intro-en{ max-width: 900px; margin: 0 auto; padding: 48px 20px 8px; text-align: center; }
 .intro-en h1{ color: #fff; font-size: clamp(1.8rem, 1.3rem + 2.2vw, 2.7rem); line-height: 1.2; margin: 0 0 16px; font-weight: 800; }
 .intro-en p{ color: #cfe0f0; font-size: 1.08rem; line-height: 1.7; margin: 0 auto 22px; max-width: 760px; }
