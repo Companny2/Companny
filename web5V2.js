@@ -17,13 +17,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const telefonoWhatsApp = '50760322222';
 
   let equipoActivo = '';
+  let claveActiva = '';
 
-  // servicios.js de cada idioma (en/, zh/, ja/) define PR_IDIOMA; sin él, todo queda en español
-  const IDIOMA = window.PR_IDIOMA || null;
-  const RAIZ = IDIOMA ? '../' : '';
-  const T = IDIOMA ? IDIOMA.textos : {
+  const errorMarca = document.getElementById('errorMarca');
+  const errorFalla = document.getElementById('errorFalla');
+  const formEstado = document.getElementById('formEstado');
+
+  // Español de referencia. servicios.js de cada idioma (en/, zh/, ja/) define PR_IDIOMA con sus textos.
+  const I18N = window.PR_I18N;
+  const IDIOMA = window.PR_IDIOMA || {};
+  const RAIZ = I18N.raiz;
+  const T = I18N.completar({
     marca: 'Selecciona una marca', usar: 'Usar en mi mensaje →',
     modelo: 'Ejemplo: marca y modelo del equipo', falla: 'Describe brevemente la falla que presenta',
+    enviado: 'Abrimos WhatsApp con tu mensaje. Revísalo y presiona enviar.', abrir: 'Si no se abrió, toca aquí.',
     fotoAlt: 'Trabajo de reparación realizado en PanaRepara', verFoto: 'Ver foto ',
     mensaje: d => 'Hola, PanaRepara.\n\n' +
       `Servicio seleccionado: ${d.equipo || 'No especificado'}\n` +
@@ -31,13 +38,11 @@ document.addEventListener('DOMContentLoaded', () => {
       `Modelo: ${d.modelo || 'No especificado'}\n` +
       `Resumen de la falla: ${d.falla || 'No indicó la falla'}\n\n` +
       'Quisiera más información y una cotización.'
-  };
+  }, IDIOMA.textos, 'textos');
 
-  const dataServicios = IDIOMA ? IDIOMA.servicios : {
+  const dataServicios = I18N.completar({
     televisores: {
       nombre: 'Televisores',
-      titulo: 'Reparación de televisores Samsung y LG en El Dorado, Ciudad de Panamá',
-      descripcion: 'Diagnóstico y reparación de televisores Samsung y LG (LED y Smart TV) con fallas de imagen, retroiluminación, audio, fuente de poder y tarjeta principal. Atendemos en Centro Comercial El Dorado, Torre Norte, Nivel Amarillo, local 52A.',
       marcas: ['Samsung', 'LG'],
       ejemploModelo: 'Ejemplo: Samsung UN55TU7000 / LG 50UP7750',
       ejemploFalla: 'Ejemplo: no da imagen, pantalla oscura, no enciende, líneas en la pantalla, sin sonido, etc.',
@@ -65,8 +70,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     laptops: {
       nombre: 'Laptops',
-      titulo: 'Reparación de laptops en El Dorado, Ciudad de Panamá',
-      descripcion: 'Diagnóstico y reparación de laptops y laptops gamer (Dell, HP, Asus, Lenovo y MacBook) con fallas de encendido, video, carga, teclado, batería, bisagras y sobrecalentamiento.',
       marcas: ['Dell', 'HP', 'Asus', 'Lenovo', 'MacBook'],
       ejemploModelo: 'Ejemplo: HP Pavilion 15 / MacBook Air 2017',
       ejemploFalla: 'Ejemplo: no enciende, no carga, pantalla negra, se sobrecalienta, falla el teclado, lenta, etc.',
@@ -79,8 +82,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     impresoras: {
       nombre: 'Impresoras',
-      titulo: 'Reparación de impresoras en El Dorado, Ciudad de Panamá',
-      descripcion: 'Servicio técnico especializado en impresoras Epson, HP y Canon. Realizamos cambio de cabezales, limpieza profunda, solución de errores de tinta, mantenimiento y reseteo de almohadillas.',
       marcas: ['Epson', 'HP', 'Canon'],
       ejemploModelo: 'Ejemplo: Epson L3250 / Canon G2110',
       ejemploFalla: 'Ejemplo: no imprime negro, presenta líneas, no reconoce cartuchos, error de almohadillas, no enciende, etc.',
@@ -93,8 +94,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     bocinas: {
       nombre: 'Bocinas Bose',
-      titulo: 'Reparación de bocinas Bose en El Dorado, Ciudad de Panamá',
-      descripcion: 'Diagnóstico y reparación de bocinas portátiles Bose con fallas de carga, batería, Bluetooth, distorsión de audio y conectores dañados.',
       marcas: ['Bose'],
       ejemploModelo: 'Ejemplo: Bose SoundLink Flex / Bose S1 Pro',
       ejemploFalla: 'Ejemplo: no carga, no enciende, audio distorsionado, Bluetooth inestable, sin sonido, etc.',
@@ -104,9 +103,31 @@ document.addEventListener('DOMContentLoaded', () => {
         { titulo: 'Bluetooth inestable', texto: 'Revisión del módulo Bluetooth y alimentación.' }
       ]
     }
-  };
+  }, IDIOMA.servicios, 'servicios');
+
+  function mostrarError(campo, aviso, hayError) {
+    campo.setAttribute('aria-invalid', hayError ? 'true' : 'false');
+    aviso.hidden = !hayError;
+  }
+
+  function validar() {
+    const sinMarca = !marcaEquipo.value;
+    const sinFalla = !fallaEquipo.value.trim();
+    mostrarError(marcaEquipo, errorMarca, sinMarca);
+    mostrarError(fallaEquipo, errorFalla, sinFalla);
+    if (sinMarca) marcaEquipo.focus();
+    else if (sinFalla) fallaEquipo.focus();
+    return !sinMarca && !sinFalla;
+  }
+
+  function limpiarAvisos() {
+    mostrarError(marcaEquipo, errorMarca, false);
+    mostrarError(fallaEquipo, errorFalla, false);
+    formEstado.textContent = '';
+  }
 
   function limpiarFormulario() {
+    limpiarAvisos();
     marcaEquipo.value = '';
     modeloEquipo.value = '';
     fallaEquipo.value = '';
@@ -121,6 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
       option.textContent = marca;
       marcaEquipo.appendChild(option);
     });
+    if (marcas.length === 1) marcaEquipo.value = marcas[0]; // una sola marca: queda elegida
   }
 
   function cargarCasos(casos) {
@@ -143,9 +165,10 @@ document.addEventListener('DOMContentLoaded', () => {
   function usarCaso(caso) {
     // Precarga el caso en el resumen de la falla para enviarlo sin escribir
     fallaEquipo.value = caso.valor || caso.titulo; // valor: texto que también entiende el taller
+    mostrarError(fallaEquipo, errorFalla, false);
 
     const y = panelServicio.getBoundingClientRect().top + window.pageYOffset - 95;
-    window.scrollTo({ top: y, behavior: 'smooth' });
+    window.scrollTo({ top: y });
 
     fallaEquipo.classList.add('campo-resaltado');
     setTimeout(() => fallaEquipo.classList.remove('campo-resaltado'), 1400);
@@ -170,15 +193,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function abrirDetalle(clave, tarjeta) {
+  function abrirDetalle(clave, tarjeta, desplazar = true) {
     const servicio = dataServicios[clave];
     if (!servicio) return;
 
     equipoActivo = servicio.nombre;
 
+    claveActiva = clave;
+    limpiarFormulario();
     cargarMarcas(servicio.marcas);
     cargarCasos(servicio.casos);
-    limpiarFormulario();
 
     // Ejemplos del formulario según el equipo seleccionado
     modeloEquipo.placeholder = servicio.ejemploModelo || T.modelo;
@@ -189,16 +213,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     activarSoloUnaTarjeta(tarjeta);
 
-    const y = panelServicio.getBoundingClientRect().top + window.pageYOffset - 95;
+    if (!desplazar) return;
 
-window.scrollTo({
-  top: y,
-  behavior: 'smooth'
-});
+    const y = panelServicio.getBoundingClientRect().top + window.pageYOffset - 95;
+    window.scrollTo({ top: y });
   }
 
   function volverAVistaGeneral() {
     equipoActivo = '';
+    claveActiva = '';
     panelDetalle.classList.add('hidden');
     panelDefault.classList.remove('hidden');
     mostrarTodasLasTarjetas();
@@ -208,7 +231,7 @@ window.scrollTo({
     const seccion = document.getElementById('servicios');
     if (seccion) {
       const y = seccion.getBoundingClientRect().top + window.pageYOffset - 80;
-      window.scrollTo({ top: y, behavior: 'smooth' });
+      window.scrollTo({ top: y });
     }
   }
 
@@ -221,7 +244,12 @@ window.scrollTo({
 
   btnVolver.addEventListener('click', volverAVistaGeneral);
 
+  marcaEquipo.addEventListener('change', () => { if (marcaEquipo.value) mostrarError(marcaEquipo, errorMarca, false); });
+  fallaEquipo.addEventListener('input', () => { if (fallaEquipo.value.trim()) mostrarError(fallaEquipo, errorFalla, false); });
+
   btnWhatsapp.addEventListener('click', () => {
+    formEstado.textContent = '';
+    if (!validar()) return;
     const mensaje = encodeURIComponent(T.mensaje({
       equipo: equipoActivo,
       marca: marcaEquipo.value,
@@ -229,8 +257,42 @@ window.scrollTo({
       falla: fallaEquipo.value.trim()
     }));
 
-    window.open(`https://wa.me/${telefonoWhatsApp}?text=${mensaje}`, '_blank');
+    // Solo abre WhatsApp con el mensaje escrito: lo envía el cliente
+    const url = `https://wa.me/${telefonoWhatsApp}?text=${mensaje}`;
+    window.open(url, '_blank', 'noopener');
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.target = '_blank';
+    enlace.rel = 'noopener noreferrer';
+    enlace.textContent = T.abrir;
+    formEstado.replaceChildren(T.enviado + ' ', enlace);
   });
+
+  // -------------------- Cambio de idioma: conserva lo escrito --------------------
+  const buscador = document.getElementById('tiendaBuscar');
+  window.PR_ESTADO = {
+    leer: () => ({
+      equipo: claveActiva, marca: marcaEquipo.value, modelo: modeloEquipo.value, falla: fallaEquipo.value,
+      busqueda: buscador ? buscador.value : ''
+    })
+  };
+  try {
+    const guardado = JSON.parse(sessionStorage.getItem('pr-cambio-idioma') || 'null');
+    sessionStorage.removeItem('pr-cambio-idioma');
+    if (guardado) {
+      const tarjeta = document.querySelector(`.equipo-card[data-equipo="${guardado.equipo}"]`);
+      if (tarjeta) {
+        abrirDetalle(guardado.equipo, tarjeta, false);
+        marcaEquipo.value = guardado.marca;
+        modeloEquipo.value = guardado.modelo;
+        fallaEquipo.value = guardado.falla;
+      }
+      if (buscador && guardado.busqueda) {
+        buscador.value = guardado.busqueda;
+        buscador.dispatchEvent(new Event('input'));
+      }
+    }
+  } catch (e) { /* sin almacenamiento: la página abre normal */ }
 
   // -------------------- Carrusel de trabajos --------------------
   const carousel = document.getElementById('galeriaCarousel');
@@ -274,7 +336,10 @@ window.scrollTo({
 
     function mostrar(i) {
       actual = (i + slides.length) % slides.length;
-      slides.forEach((s, idx) => s.classList.toggle('active', idx === actual));
+      slides.forEach((s, idx) => {
+        s.classList.toggle('active', idx === actual);
+        s.setAttribute('aria-hidden', idx !== actual); // el lector de pantalla solo lee la foto visible
+      });
       dots.forEach((d, idx) => d.classList.toggle('active', idx === actual));
     }
 
@@ -304,6 +369,8 @@ window.scrollTo({
     carousel.querySelector('.carousel-prev').addEventListener('click', () => { mostrar(actual - 1); pausarTrasInteraccion(); });
 
     carousel.addEventListener('mouseenter', detener);
+    carousel.addEventListener('focusin', detener);
+    carousel.addEventListener('focusout', () => { if (!pausaTimer) iniciar(); });
     // Al salir el cursor solo reanuda si no hay una pausa manual de 10 s en curso
     carousel.addEventListener('mouseleave', () => { if (!pausaTimer) iniciar(); });
   }

@@ -15,7 +15,9 @@ html:lang(en) .equipo-card::after{ content: "View details →"; }
 .bloque-en > p{ line-height: 1.7; }
 .fallas-en{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .fallas-en li{ background: #d0e3e8; color: var(--text-soft); border: 1px solid #c4d8df; border-radius: 18px; padding: 20px; line-height: 1.6; }
-.fallas-en strong{ display: block; color: var(--navy); font-family: var(--font-head); font-size: 1.05rem; margin-bottom: 4px; }
+.fallas-en h3{ color: var(--navy); font-size: 1.05rem; line-height: 1.35; margin: 0 0 6px; }
+.fallas-en p{ margin: 0; }
+.bloque-en.faq h2{ text-align: left; }
 .pasos-en{ margin: 0; padding-left: 22px; line-height: 1.8; }
 .pasos-en li{ margin-bottom: 6px; }
 .bloque-en .faq-list{ padding: 0; }
@@ -32,3 +34,12 @@ html:lang(en) .equipo-card::after{ content: "View details →"; }
 html:lang(zh) h1, html:lang(zh) h2, html:lang(ja) h1, html:lang(ja) h2{ text-wrap: balance; word-break: auto-phrase; }
 html:lang(zh) .equipo-card::after{ content: "查看详情 →"; }
 html:lang(ja) .equipo-card::after{ content: "詳細を見る →"; }
+
+/* Títulos en chino: solo se cortan en la puntuación, no a mitad de palabra */
+html:lang(zh) h1, html:lang(zh) h2, html:lang(zh) h3{ word-break: keep-all; overflow-wrap: anywhere; }
+p{ text-wrap: pretty; }
+.resenas-nota{ text-align: center; color: #cfe0f0; font-size: .92rem; margin: 18px auto 0; max-width: 720px; }
+
+/* Celular: el menú en japonés es más largo y debe caber en una sola línea */
+@media (max-width: 480px){ html:lang(ja) .nav{ gap: 10px; } html:lang(ja) .nav a{ font-size: .84rem; } html:lang(ja) .nav-cta{ padding: 8px 10px !important; } }
+@media (max-width: 380px){ html:lang(ja) .nav{ gap: 6px; } html:lang(ja) .nav a{ font-size: .74rem; } }
