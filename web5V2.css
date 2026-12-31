@@ -1598,6 +1598,8 @@ ul{ list-style: none; margin: 0; padding: 0; }
   .nav{ gap: 16px; flex-wrap: wrap; justify-content: center; width: 100%; }
   .nav a{ font-size: .95rem; }
   .nav-cta{ padding: 8px 14px !important; }
+  /* Idioma (EN/ES) en la esquina, para que el menú siga en una sola línea */
+  .nav .nav-idioma{ position: absolute; top: 14px; right: 6px; padding: 10px; }
 
   .hero{ min-height: 380px; padding: 0 18px; }
   .hero h1{ font-size: 2.2rem; }
@@ -1738,4 +1740,11 @@ ul{ list-style: none; margin: 0; padding: 0; }
   .tienda-nombre{ font-size: .85rem; }
   .tienda-precio{ font-size: 1.1rem; }
   .tienda-comprar{ font-size: .82rem; padding: 10px; }
+}
+
+/* Celulares angostos: el menú cabe en una sola línea */
+@media (max-width: 380px){
+  .nav{ gap: 9px; }
+  .nav a{ font-size: .88rem; }
+  .nav-cta{ padding: 8px 11px !important; }
 }
