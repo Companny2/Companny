@@ -18,10 +18,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let equipoActivo = '';
 
-  // /en/servicios.js define window.PR_EN con los textos en inglés; sin él, todo queda en español
-  const EN = window.PR_EN || null;
-  const RAIZ = EN ? '../' : '';
-  const T = EN ? EN.textos : {
+  // servicios.js de cada idioma (en/, zh/, ja/) define PR_IDIOMA; sin él, todo queda en español
+  const IDIOMA = window.PR_IDIOMA || null;
+  const RAIZ = IDIOMA ? '../' : '';
+  const T = IDIOMA ? IDIOMA.textos : {
     marca: 'Selecciona una marca', usar: 'Usar en mi mensaje →',
     modelo: 'Ejemplo: marca y modelo del equipo', falla: 'Describe brevemente la falla que presenta',
     fotoAlt: 'Trabajo de reparación realizado en PanaRepara', verFoto: 'Ver foto ',
@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'Quisiera más información y una cotización.'
   };
 
-  const dataServicios = EN ? EN.servicios : {
+  const dataServicios = IDIOMA ? IDIOMA.servicios : {
     televisores: {
       nombre: 'Televisores',
       titulo: 'Reparación de televisores Samsung y LG en El Dorado, Ciudad de Panamá',
@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function usarCaso(caso) {
     // Precarga el caso en el resumen de la falla para enviarlo sin escribir
-    fallaEquipo.value = caso.titulo;
+    fallaEquipo.value = caso.valor || caso.titulo; // valor: texto que también entiende el taller
 
     const y = panelServicio.getBoundingClientRect().top + window.pageYOffset - 95;
     window.scrollTo({ top: y, behavior: 'smooth' });

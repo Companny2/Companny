@@ -15,12 +15,16 @@
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://panarepara.com/en/printer-repair/" />
+  <link rel="alternate" hreflang="en" href="https://panarepara.com/en/printer-repair/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://panarepara.com/zh/printer-repair/" />
+  <link rel="alternate" hreflang="ja" href="https://panarepara.com/ja/printer-repair/" />
+  <link rel="alternate" hreflang="x-default" href="https://panarepara.com/en/printer-repair/" />
   <link rel="icon" type="image/png" sizes="48x48" href="../../images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="../../web5V2.css?v=61" />
-  <link rel="stylesheet" href="../en.css?v=1" />
+  <link rel="stylesheet" href="../../web5V2.css?v=62" />
+  <link rel="stylesheet" href="../en.css?v=2" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -146,7 +150,15 @@
       <a href="../#servicios">Services</a>
       <a href="../#tienda">Shop</a>
       <a href="../#contacto">Contact</a>
-      <a href="../../" class="nav-idioma" hreflang="es" lang="es" title="Ver el sitio en español"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></g></svg><span>Español</span></a>
+      <details class="idioma">
+        <summary class="nav-idioma" aria-label="Change language: English" title="Change language"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></g></svg><span>English</span></summary>
+        <div class="idioma-lista">
+          <a href="../../" hreflang="es" lang="es">Español</a>
+          <a href="../../en/printer-repair/" hreflang="en" lang="en" aria-current="true">English</a>
+          <a href="../../zh/printer-repair/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+          <a href="../../ja/printer-repair/" hreflang="ja" lang="ja">日本語</a>
+        </div>
+      </details>
       <a href="https://wa.me/50760322222?text=Hello%20PanaRepara%2C%20I%20need%20printer%20repair.%0ABrand%20and%20model%3A%20%0AProblem%3A%20%0A%28English%20website%29" class="nav-cta" target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </nav>
   </div>
@@ -252,5 +264,6 @@
     </svg>
   </a>
 
+  <script src="../../idioma.js?v=1" defer></script>
 </body>
 </html>

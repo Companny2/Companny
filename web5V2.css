@@ -174,7 +174,23 @@ ul{ list-style: none; margin: 0; padding: 0; }
   white-space: nowrap;
   transition: background .2s ease, color .2s ease;
 }
-.nav .nav-idioma::after{ display: none; }
+.idioma{ position: relative; z-index: 5; }  /* por encima del botón de WhatsApp en celular */
+.nav .nav-idioma{ color: #ffffff; font-weight: 700; cursor: pointer; list-style: none; }
+.nav .nav-idioma::-webkit-details-marker{ display: none; }
+.nav .nav-idioma::after{
+  content: ""; position: static; width: 7px; height: 7px; margin: -4px 0 0 3px;
+  border: solid currentColor; border-width: 0 2px 2px 0; background: none; transform: rotate(45deg);
+}
+.idioma[open] .nav-idioma::after{ margin-top: 4px; transform: rotate(225deg); }
+.idioma-lista{
+  position: absolute; top: calc(100% + 8px); right: 0; min-width: 150px; padding: 6px;
+  background: #ffffff; border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.3);
+}
+.nav .idioma-lista a{ display: block; padding: 10px 14px; border-radius: 9px; color: var(--navy); }
+.nav .idioma-lista a::after{ display: none; }
+.nav .idioma-lista a:hover,
+.nav .idioma-lista a:focus-visible{ background: #e3eef1; opacity: 1; }
+.nav .idioma-lista a[aria-current]{ background: var(--navy); color: #ffffff; }
 .nav .nav-idioma:hover,
 .nav .nav-idioma:focus-visible{ background: #ffffff; color: var(--navy); opacity: 1; }
 .nav-cta:hover{ opacity: .92; }
@@ -1617,7 +1633,8 @@ ul{ list-style: none; margin: 0; padding: 0; }
   .header-inner{ justify-content: flex-start; }
   .header-left{ height: 52px; }
   .logo-img{ height: 44px; }
-  .nav .nav-idioma{ position: absolute; top: 17px; right: 14px; padding: 6px 11px; gap: 5px; font-size: .88rem; }
+  .idioma{ position: absolute; top: 17px; right: 14px; }
+  .nav .nav-idioma{ padding: 6px 11px; gap: 5px; font-size: .88rem; }
 
   .hero{ min-height: 380px; padding: 0 18px; }
   .hero h1{ font-size: 2.2rem; }
@@ -1764,7 +1781,8 @@ ul{ list-style: none; margin: 0; padding: 0; }
 @media (max-width: 380px){
   .nav{ gap: 9px; }
   .logo-img{ height: 40px; }
-  .nav .nav-idioma{ right: 10px; padding: 6px 9px; }
+  .idioma{ right: 10px; }
+  .nav .nav-idioma{ padding: 6px 9px; }
   .nav a{ font-size: .88rem; }
   .nav-cta{ padding: 8px 11px !important; }
 }

@@ -29,6 +29,8 @@
   <link rel="canonical" href="https://panarepara.com/en/" />
   <link rel="alternate" hreflang="es" href="https://panarepara.com/" />
   <link rel="alternate" hreflang="en" href="https://panarepara.com/en/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://panarepara.com/zh/" />
+  <link rel="alternate" hreflang="ja" href="https://panarepara.com/ja/" />
   <link rel="alternate" hreflang="x-default" href="https://panarepara.com/" />
   <link rel="icon" type="image/png" sizes="48x48" href="../images/favicon.png" />
 
@@ -36,8 +38,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" />
 
-  <link rel="stylesheet" href="../web5V2.css?v=61" />
-  <link rel="stylesheet" href="en.css?v=1" />
+  <link rel="stylesheet" href="../web5V2.css?v=62" />
+  <link rel="stylesheet" href="en.css?v=2" />
 
   <script type="application/ld+json">
 {
@@ -218,7 +220,15 @@
         <a href="#servicios">Services</a>
         <a href="#tienda">Shop</a>
         <a href="#contacto">Contact</a>
-        <a href="../" class="nav-idioma" hreflang="es" lang="es" title="Ver el sitio en español"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></g></svg><span>Español</span></a>
+        <details class="idioma">
+          <summary class="nav-idioma" aria-label="Change language: English" title="Change language"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></g></svg><span>English</span></summary>
+          <div class="idioma-lista">
+            <a href="../" hreflang="es" lang="es">Español</a>
+            <a href="../en/" hreflang="en" lang="en" aria-current="true">English</a>
+            <a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+            <a href="../ja/" hreflang="ja" lang="ja">日本語</a>
+          </div>
+        </details>
         <a href="https://wa.me/50760322222?text=Hello%20PanaRepara%2C%20I%20need%20help%20with%20a%20repair.%20%28English%20website%29" class="nav-cta" target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </nav>
 
@@ -594,9 +604,10 @@
     </svg>
   </a>
 
-  <script src="servicios.js?v=1"></script>
-  <script src="../web5V2.js?v=16"></script>
-  <script src="../tienda.js?v=6"></script>
+  <script src="servicios.js?v=2"></script>
+  <script src="../web5V2.js?v=17"></script>
+  <script src="../tienda.js?v=7"></script>
   <script src="../nieve.js?v=1" defer></script>
+  <script src="../idioma.js?v=1" defer></script>
 </body>
 </html>
