@@ -3,6 +3,7 @@ window.PR_IDIOMA = {
   textos: {
     marca: 'Select a brand', usar: 'Use in my message →',
     modelo: 'Example: brand and model of your device', falla: 'Briefly describe the problem',
+    enviado: 'WhatsApp is open with your message. Review it and tap send.', abrir: 'Did not open? Tap here.',
     fotoAlt: 'Repair job done at PanaRepara in Panama City, Panama', verFoto: 'View photo ',
     mensaje: d => 'Hello PanaRepara.\n\n' +
       `Service: ${d.equipo || 'Not specified'}\n` +
@@ -12,11 +13,11 @@ window.PR_IDIOMA = {
       'I would like more information and a quote.\n(English website)'
   },
   tienda: {
-    cats: { Todas: 'All', Tintas: 'Ink', Toners: 'Toner' },
+    cats: { Todas: 'All', Tintas: 'Ink', Toners: 'Toner', Laptop: 'Laptop', TV: 'TV' },
     error: 'The catalog could not be loaded. Message us on WhatsApp.',
     anterior: 'Previous page', siguiente: 'Next page', pagina: 'Page ',
-    info: (p, tp, n) => `Page ${p} of ${tp} · ${n} products`,
-    ver: 'View ', comprar: 'Buy on WhatsApp', moneda: '$',
+    info: (p, tp, n) => `Page ${p} of ${tp} · ${n} ${n === 1 ? 'product' : 'products'}`,
+    comprar: 'Buy via WhatsApp', moneda: '$',
     msg: (p, precio) => `Hello PanaRepara, I would like to buy:\n${p.nombre}\nCode: ${p.codigo || ''}\nPrice: $${precio}\nIs it available?\n(English website)`
   },
   servicios: {
@@ -55,8 +56,8 @@ window.PR_IDIOMA = {
       ejemploModelo: 'Example: Bose SoundLink Flex / Bose S1 Pro',
       ejemploFalla: 'Example: not charging, will not turn on, distorted audio, unstable Bluetooth, no sound, etc.',
       casos: [
-        { titulo: 'Speaker is not charging', texto: 'We check the battery, charging port and power circuit.' },
-        { titulo: 'Distorted audio', texto: 'We test the drivers, amplifier and internal system.' },
+        { titulo: 'Speaker will not charge', texto: 'We check the battery, charging port and power circuit.' },
+        { titulo: 'Distorted audio', texto: 'We test the speaker drivers, amplifier and internal system.' },
         { titulo: 'Unstable Bluetooth', texto: 'We check the Bluetooth module and its power supply.' }
       ]
     }

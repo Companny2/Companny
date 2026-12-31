@@ -9,8 +9,9 @@
   --teal:        #297189;
   --blue:        #0a84ff;
   --blue-dark:   #0066d6;
-  --wa:          #25d366;
-  --wa-dark:     #16b84e;
+  --wa-logo:     #25d366;  /* verde de WhatsApp: adornos e ícono */
+  --wa:          #0e8543;  /* el mismo verde, oscurecido para que el texto blanco se lea */
+  --wa-dark:     #0a6e37;
   --bg:          #f4f6f8;
   --surface:     #eef4f6;  /* blanco con un toque sutil del teal de marca (suaviza el contraste) */
   --text:        #103845;  /* texto oscuro con matiz teal */
@@ -148,7 +149,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
   position: absolute;
   left: 0; bottom: -4px;
   width: 0; height: 2px;
-  background: var(--wa);
+  background: var(--wa-logo);
   transition: width .25s ease;
 }
 
@@ -426,8 +427,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
   margin-top: 8px;
   font-size: .82rem;
   font-weight: 700;
-  color: var(--teal);
-  opacity: .85;
+  color: var(--navy);
   transition: transform .25s ease;
 }
 
@@ -464,7 +464,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
   letter-spacing: 1.5px;
   font-size: .82rem;
   font-weight: 700;
-  color: var(--navy-2);
+  color: var(--navy);
   margin: 0 0 8px;
 }
 
@@ -705,7 +705,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
 }
 
 .btn-wa-form{ background: linear-gradient(135deg, var(--wa), var(--wa-dark)); color: #ffffff; }
-.btn-llamar-form{ background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: #ffffff; }
+.btn-llamar-form{ background: linear-gradient(135deg, #0b6bdc, #0058ba); color: #ffffff; }
 .btn-wa-form:hover,
 .btn-llamar-form:hover{ transform: translateY(-2px); opacity: .95; }
 
@@ -1021,10 +1021,10 @@ ul{ list-style: none; margin: 0; padding: 0; }
   padding: 3px;
 }
 
-.pill-call{ background: linear-gradient(135deg, var(--blue), var(--blue-dark)); }
+.pill-call{ background: linear-gradient(135deg, #0b6bdc, #0058ba); }
 .pill-wa{ background: linear-gradient(135deg, var(--wa), var(--wa-dark)); }
-.pill-ig{ background: linear-gradient(135deg, #f9ce34, #ee2a7b, #6228d7); }
-.pill-map{ background: linear-gradient(135deg, #34a853, #4285f4); }
+.pill-ig{ background: linear-gradient(135deg, #c2410c, #d0246b, #6228d7); }
+.pill-map{ background: linear-gradient(135deg, #1d7d3a, #1f63cf); }
 
 /* -------------------- GALERÍA DE TRABAJOS -------------------- */
 .trabajos{
@@ -1120,10 +1120,12 @@ ul{ list-style: none; margin: 0; padding: 0; }
   border: none;
   padding: 0;
   cursor: pointer;
+  position: relative;
   background: rgba(255,255,255,.55);
   box-shadow: 0 1px 3px rgba(0,0,0,.3);
   transition: width .25s ease, background .25s ease;
 }
+.carousel-dots button::after{ content: ""; position: absolute; inset: -9px -3px; }  /* zona táctil más grande */
 .carousel-dots button.active{ width: 18px; border-radius: 5px; background: #fff; }
 
 @media (max-width: 768px){
@@ -1217,7 +1219,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
 
 /* Garantizado — verde */
 .tbadge-warranty{
-  background: linear-gradient(135deg, #2ec27e 0%, #149a5b 100%);
+  background: linear-gradient(135deg, #13824e 0%, #0d6b3f 100%);
   color: #ffffff;
   box-shadow: 0 4px 14px rgba(20,154,91,.35), inset 0 1px 0 rgba(255,255,255,.3);
 }
@@ -1271,7 +1273,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
 
 .resenas h2{
   text-align: center;
-  color: var(--navy);
+  color: #ffffff;
   margin: 0 0 26px;
   font-size: 2.2rem;
   font-weight: 800;
@@ -1327,7 +1329,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
 }
 
 .resena-btn{
-  background: linear-gradient(135deg, #34a853, #4285f4);
+  background: linear-gradient(135deg, #1d7d3a, #1f63cf);
   color: #ffffff;
   font-weight: 800;
   padding: 14px 24px;
@@ -1348,7 +1350,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
 
 /* Reseñas: en escritorio se ven TODAS; en celular se muestra solo la primera
    y un botón "Ver más reseñas" despliega el resto (toggle 100% CSS con checkbox). */
-.resenas-check{ position: absolute; width: 0; height: 0; opacity: 0; pointer-events: none; }
+.resenas-check{ display: none; }
 
 /* Botón de desplegar: oculto en escritorio (no hace falta, se ven todas) */
 .resenas-mas-btn{
@@ -1401,6 +1403,12 @@ ul{ list-style: none; margin: 0; padding: 0; }
   font-size: 1rem;
 }
 
+.resena-card .resena-original{
+  margin: -6px 0 16px;
+  font-size: .88rem;
+  line-height: 1.55;
+}
+
 .resena-autor{
   display: flex;
   align-items: center;
@@ -1437,6 +1445,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
   .resenas-todas .resena-card:nth-of-type(n+2){ display: none; }
   .resenas-check:checked ~ .resenas-todas .resena-card{ display: block; }
 
+  .resenas-check{ display: block; position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .resenas-mas-btn{ display: inline-flex; margin-top: 8px; padding: 8px 16px; font-size: .82rem; gap: 7px; }
   .resenas-mas-btn::after{ width: 7px; height: 7px; }
 }
@@ -1449,7 +1458,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
 
 .faq h2{
   text-align: center;
-  color: var(--navy);
+  color: #ffffff;
   margin: 0 0 30px;
   font-size: 2.2rem;
   font-weight: 800;
@@ -1565,7 +1574,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
   font-size: .92rem;
 }
 .footer strong{ color: #ffffff; }
-.footer a{ color: #9ec5ff; }
+.footer a{ color: #9ec5ff; text-decoration: underline; text-underline-offset: 3px; }
 
 /* -------------------- BOTÓN FLOTANTE WHATSAPP -------------------- */
 .fab-wa{
@@ -1576,7 +1585,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: var(--wa);
+  background: var(--wa-logo);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1738,20 +1747,20 @@ ul{ list-style: none; margin: 0; padding: 0; }
 .tienda-nombre a{ color: inherit; text-decoration: none; }
 .tienda-nombre a:hover{ color: var(--teal); }
 .tienda-info{ padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-.tienda-cat{ font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--teal); }
+.tienda-cat{ font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--teal); }
 .tienda-nombre{
   margin: 0; font-size: .9rem; font-weight: 700; color: var(--navy); line-height: 1.35;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em;
 }
 .tienda-precio{ font-family: var(--font-head); font-size: 1.18rem; font-weight: 800; color: var(--navy); margin-top: 2px; }
 .tienda-comprar{
-  margin-top: auto; text-align: center; background: linear-gradient(135deg, #2ad760, #16b84e);
+  margin-top: auto; text-align: center; background: linear-gradient(135deg, var(--wa), var(--wa-dark));
   color: #ffffff; font-weight: 800; font-size: .85rem; padding: 10px 12px; border-radius: 999px;
   transition: transform .15s ease, opacity .2s ease;
 }
 .tienda-comprar:hover{ transform: translateY(-1px); opacity: .95; }
 
-.tienda-vacio{ text-align: center; color: var(--text-soft); margin: 10px auto; }
+.tienda-vacio{ text-align: center; color: #cfe0f0; margin: 10px auto; }
 /* Paginación */
 .tienda-pag{
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
@@ -1786,4 +1795,44 @@ ul{ list-style: none; margin: 0; padding: 0; }
   .nav a{ font-size: .88rem; }
   .nav-cta{ padding: 8px 11px !important; }
 }
-@media (max-width: 340px){ .logo-img{ height: 34px; } }
+@media (max-width: 380px){ .top-badges{ flex-wrap: wrap; width: max-content; } }
+@media (max-width: 340px){ .logo-img{ height: 34px; } .nav{ gap: 7px; } .nav a{ font-size: .8rem; } .nav-cta{ padding: 7px 9px !important; } }
+
+/* -------------------- ACCESIBILIDAD -------------------- */
+.saltar{
+  position: absolute; left: 12px; top: -80px; z-index: 300;
+  background: #ffffff; color: var(--navy); font-weight: 700;
+  padding: 12px 18px; border-radius: 10px;
+}
+.saltar:focus{ top: 12px; }
+
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible,
+input:focus-visible, textarea:focus-visible, .resenas-check:focus-visible ~ .resenas-mas-btn{
+  outline: 3px solid #ffb703;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #06283a;
+}
+
+/* Tarjeta de equipo: el botón del título ocupa toda la tarjeta, así funciona con el teclado */
+.equipo-card{ position: relative; }
+.equipo-abrir{
+  border: 0; padding: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer;
+}
+.equipo-abrir::after{ content: ""; position: absolute; inset: 0; border-radius: 24px; }
+.equipo-abrir:focus-visible{ outline: none; box-shadow: none; }
+.equipo-abrir:focus-visible::after{ outline: 3px solid #ffb703; outline-offset: 2px; }
+
+/* Formulario: campos obligatorios, errores y confirmación */
+.form-servicio .campo-nota{ font-weight: 500; font-size: .88rem; color: var(--text-soft); }
+.form-servicio [aria-invalid="true"]{ border-color: #b3261e; }
+.panel-detalle .campo-error, .panel-detalle .form-estado{ margin: -4px 0 0; text-align: left; font-size: .95rem; line-height: 1.5; max-width: none; }
+.panel-detalle .campo-error{ color: #a11a12; font-weight: 600; }
+.panel-detalle .form-estado{ margin: 0; color: var(--navy); font-weight: 600; }
+.form-estado a{ text-decoration: underline; }
+
+/* Título de la pestaña de preguntas: conserva el aspecto que tenía */
+.faq .faq-master > summary h2{ margin: 0; color: inherit; font-size: inherit; }
+
+@media (prefers-reduced-motion: reduce){
+  body::before{ animation: none; }
+}
