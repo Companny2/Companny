@@ -18,7 +18,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let equipoActivo = '';
 
-  const dataServicios = {
+  // /en/servicios.js define window.PR_EN con los textos en inglés; sin él, todo queda en español
+  const EN = window.PR_EN || null;
+  const RAIZ = EN ? '../' : '';
+  const T = EN ? EN.textos : {
+    marca: 'Selecciona una marca', usar: 'Usar en mi mensaje →',
+    modelo: 'Ejemplo: marca y modelo del equipo', falla: 'Describe brevemente la falla que presenta',
+    fotoAlt: 'Trabajo de reparación realizado en PanaRepara', verFoto: 'Ver foto ',
+    mensaje: d => 'Hola, PanaRepara.\n\n' +
+      `Servicio seleccionado: ${d.equipo || 'No especificado'}\n` +
+      `Marca: ${d.marca || 'No especificada'}\n` +
+      `Modelo: ${d.modelo || 'No especificado'}\n` +
+      `Resumen de la falla: ${d.falla || 'No indicó la falla'}\n\n` +
+      'Quisiera más información y una cotización.'
+  };
+
+  const dataServicios = EN ? EN.servicios : {
     televisores: {
       nombre: 'Televisores',
       titulo: 'Reparación de televisores Samsung y LG en El Dorado, Ciudad de Panamá',
@@ -98,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function cargarMarcas(marcas) {
-    marcaEquipo.innerHTML = '<option value="">Selecciona una marca</option>';
+    marcaEquipo.innerHTML = '<option value="">' + T.marca + '</option>';
 
     marcas.forEach(marca => {
       const option = document.createElement('option');
@@ -118,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
       card.innerHTML = `
         <h4>${caso.titulo}</h4>
         <p>${caso.texto}</p>
-        <span class="caso-usar">Usar en mi mensaje →</span>
+        <span class="caso-usar">${T.usar}</span>
       `;
       card.addEventListener('click', () => usarCaso(caso));
       casosReales.appendChild(card);
@@ -166,8 +181,8 @@ document.addEventListener('DOMContentLoaded', () => {
     limpiarFormulario();
 
     // Ejemplos del formulario según el equipo seleccionado
-    modeloEquipo.placeholder = servicio.ejemploModelo || 'Ejemplo: marca y modelo del equipo';
-    fallaEquipo.placeholder = servicio.ejemploFalla || 'Describe brevemente la falla que presenta';
+    modeloEquipo.placeholder = servicio.ejemploModelo || T.modelo;
+    fallaEquipo.placeholder = servicio.ejemploFalla || T.falla;
 
     panelDefault.classList.add('hidden');
     panelDetalle.classList.remove('hidden');
@@ -207,17 +222,12 @@ window.scrollTo({
   btnVolver.addEventListener('click', volverAVistaGeneral);
 
   btnWhatsapp.addEventListener('click', () => {
-    const marca = marcaEquipo.value || 'No especificada';
-    const modelo = modeloEquipo.value.trim() || 'No especificado';
-    const falla = fallaEquipo.value.trim() || 'No indicó la falla';
-
-    const mensaje =
-      `Hola, PanaRepara.%0A%0A` +
-      `Servicio seleccionado: ${equipoActivo || 'No especificado'}%0A` +
-      `Marca: ${marca}%0A` +
-      `Modelo: ${modelo}%0A` +
-      `Resumen de la falla: ${falla}%0A%0A` +
-      `Quisiera más información y una cotización.`;
+    const mensaje = encodeURIComponent(T.mensaje({
+      equipo: equipoActivo,
+      marca: marcaEquipo.value,
+      modelo: modeloEquipo.value.trim(),
+      falla: fallaEquipo.value.trim()
+    }));
 
     window.open(`https://wa.me/${telefonoWhatsApp}?text=${mensaje}`, '_blank');
   });
@@ -240,8 +250,8 @@ window.scrollTo({
       const slide = document.createElement('div');
       slide.className = 'slide' + (slides.length === 0 ? ' active' : '');
       const img = document.createElement('img');
-      img.src = 'images/galeria-' + String(i).padStart(2, '0') + '.jpg';
-      img.alt = 'Trabajo de reparación realizado en PanaRepara';
+      img.src = RAIZ + 'images/galeria-' + String(i).padStart(2, '0') + '.jpg';
+      img.alt = T.fotoAlt;
       img.loading = slides.length < 2 ? 'eager' : 'lazy';
       img.decoding = 'async';
       slide.appendChild(img);
@@ -256,7 +266,7 @@ window.scrollTo({
     slides.forEach((_, i) => {
       const dot = document.createElement('button');
       dot.type = 'button';
-      dot.setAttribute('aria-label', 'Ver foto ' + (i + 1));
+      dot.setAttribute('aria-label', T.verFoto + (i + 1));
       dot.addEventListener('click', () => { mostrar(i); pausarTrasInteraccion(); });
       dotsWrap.appendChild(dot);
     });

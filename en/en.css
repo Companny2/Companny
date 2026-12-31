@@ -1,0 +1,27 @@
+/* Ajustes de las páginas en inglés; se carga después de web5V2.css */
+.equipo-card::after{ content: "View details →"; }
+.intro-en{ max-width: 900px; margin: 0 auto; padding: 48px 20px 8px; text-align: center; }
+.intro-en h1{ color: #fff; font-size: clamp(1.8rem, 1.3rem + 2.2vw, 2.7rem); line-height: 1.2; margin: 0 0 16px; font-weight: 800; }
+.intro-en p{ color: #cfe0f0; font-size: 1.08rem; line-height: 1.7; margin: 0 auto 22px; max-width: 760px; }
+.miga{ max-width: 1100px; margin: 0 auto; padding: 60px 20px 0; font-size: .92rem; color: #cfe0f0; }
+.miga a, .enlaces-en a{ text-decoration: underline; text-underline-offset: 3px; }
+.servicio-en{ max-width: 1100px; margin: 0 auto; padding: 18px 20px 30px; display: grid; grid-template-columns: 1.25fr .9fr; gap: 40px; align-items: center; }
+.servicio-en h1{ color: #fff; font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem); line-height: 1.2; margin: 0 0 16px; }
+.servicio-en p{ font-size: 1.06rem; line-height: 1.7; margin: 0 0 20px; }
+.servicio-en .hero-buttons{ justify-content: flex-start; }
+.servicio-en img{ width: 100%; max-height: 440px; object-fit: contain; border-radius: 22px; }
+.bloque-en{ max-width: 1100px; margin: 0 auto; padding: 26px 20px; }
+.bloque-en > h2{ color: #fff; font-size: 1.8rem; margin: 0 0 18px; }
+.bloque-en > p{ line-height: 1.7; }
+.fallas-en{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.fallas-en li{ background: #d0e3e8; color: var(--text-soft); border: 1px solid #c4d8df; border-radius: 18px; padding: 20px; line-height: 1.6; }
+.fallas-en strong{ display: block; color: var(--navy); font-family: var(--font-head); font-size: 1.05rem; margin-bottom: 4px; }
+.pasos-en{ margin: 0; padding-left: 22px; line-height: 1.8; }
+.pasos-en li{ margin-bottom: 6px; }
+.bloque-en .faq-list{ padding: 0; }
+.enlaces-en{ display: flex; flex-wrap: wrap; gap: 10px 22px; }
+@media (max-width: 768px){
+  .servicio-en{ grid-template-columns: 1fr; gap: 24px; }
+  .servicio-en img{ max-height: 300px; }
+  .servicio-en .hero-buttons{ justify-content: center; }
+}
