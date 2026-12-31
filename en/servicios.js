@@ -1,5 +1,5 @@
 /* Textos en inglés del formulario de servicios. Los usa web5V2.js en /en/. */
-window.PR_EN = {
+window.PR_IDIOMA = {
   textos: {
     marca: 'Select a brand', usar: 'Use in my message →',
     modelo: 'Example: brand and model of your device', falla: 'Briefly describe the problem',
@@ -10,6 +10,14 @@ window.PR_EN = {
       `Model: ${d.modelo || 'Not specified'}\n` +
       `Problem: ${d.falla || 'Not specified'}\n\n` +
       'I would like more information and a quote.\n(English website)'
+  },
+  tienda: {
+    cats: { Todas: 'All', Tintas: 'Ink', Toners: 'Toner' },
+    error: 'The catalog could not be loaded. Message us on WhatsApp.',
+    anterior: 'Previous page', siguiente: 'Next page', pagina: 'Page ',
+    info: (p, tp, n) => `Page ${p} of ${tp} · ${n} products`,
+    ver: 'View ', comprar: 'Buy on WhatsApp', moneda: '$',
+    msg: (p, precio) => `Hello PanaRepara, I would like to buy:\n${p.nombre}\nCode: ${p.codigo || ''}\nPrice: $${precio}\nIs it available?\n(English website)`
   },
   servicios: {
     televisores: {

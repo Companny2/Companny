@@ -9,19 +9,11 @@
   const VACIO  = document.getElementById('tiendaVacio');
   const SEC    = document.getElementById('tienda');
   const WA     = '50760322222';
-  // Idioma: /en/ usa los mismos datos, con textos en inglés y rutas un nivel arriba
-  const EN   = document.documentElement.lang.toLowerCase().startsWith('en');
-  const RAIZ = EN ? '../' : '';
-  const CAT_EN = { Todas: 'All', Tintas: 'Ink', Toners: 'Toner', Laptop: 'Laptop', TV: 'TV' };
-  const catTxt = c => EN ? (CAT_EN[c] || c) : c;
-  const T = EN ? {
-    error: 'The catalog could not be loaded. Message us on WhatsApp.',
-    anterior: 'Previous page', siguiente: 'Next page', pagina: 'Page ',
-    info: (p, tp, n) => 'Page ' + p + ' of ' + tp + ' · ' + n + ' products',
-    ver: 'View ', comprar: 'Buy on WhatsApp', moneda: '$',
-    msg: (p, precio) => 'Hello PanaRepara, I would like to buy:\n' + p.nombre + '\n' +
-      'Code: ' + (p.codigo || '') + '\nPrice: $' + precio + '\nIs it available?\n(English website)'
-  } : {
+  // servicios.js de cada idioma (en/, zh/, ja/) define PR_IDIOMA; sin él, todo queda en español
+  const IDIOMA = window.PR_IDIOMA || null;
+  const RAIZ = IDIOMA ? '../' : '';
+  const T = IDIOMA ? IDIOMA.tienda : {
+    cats: {},
     error: 'No se pudo cargar el catálogo. Escríbenos por WhatsApp.',
     anterior: 'Página anterior', siguiente: 'Página siguiente', pagina: 'Página ',
     info: (p, tp, n) => 'Página ' + p + ' de ' + tp + ' · ' + n + ' productos',
@@ -29,6 +21,7 @@
     msg: (p, precio) => 'Hola PanaRepara, me interesa comprar:\n' + p.nombre + '\n' +
       'Código: ' + (p.codigo || '') + '\nPrecio: B/.' + precio + '\n¿Está disponible?'
   };
+  const catTxt = c => T.cats[c] || c;
   const mqMovil = window.matchMedia('(max-width: 768px)');
 
   let todos = [], filtrados = [], pagina = 1, cat = 'Todas', q = '';
@@ -66,7 +59,7 @@
       const okCat = cat === 'Todas' || p.cat === cat;
       if (!okCat) return false;
       if (!toks.length) return true;
-      const hay = norm(p.nombre + ' ' + (p.codigo || '') + ' ' + p.cat + (EN ? ' ' + catTxt(p.cat) : ''));
+      const hay = norm(p.nombre + ' ' + (p.codigo || '') + ' ' + p.cat + ' ' + catTxt(p.cat));
       return toks.every(t => hay.includes(t));
     });
     pagina = 1;

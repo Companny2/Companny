@@ -1,4 +1,4 @@
-/* Ajustes de las páginas en inglés; se carga después de web5V2.css */
+/* Ajustes de las páginas en inglés, chino y japonés; se carga después de web5V2.css */
 .equipo-card::after{ content: "View details →"; }
 .intro-en{ max-width: 900px; margin: 0 auto; padding: 48px 20px 8px; text-align: center; }
 .intro-en h1{ color: #fff; font-size: clamp(1.8rem, 1.3rem + 2.2vw, 2.7rem); line-height: 1.2; margin: 0 0 16px; font-weight: 800; }
@@ -25,3 +25,10 @@
   .servicio-en img{ max-height: 300px; }
   .servicio-en .hero-buttons{ justify-content: center; }
 }
+
+/* Chino y japonés: letra del sistema y cortes de línea */
+:lang(zh){ --font-head: "Poppins", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif; --font-body: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif; }
+:lang(ja){ --font-head: "Poppins", "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", sans-serif; --font-body: "Inter", "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", sans-serif; }
+html:lang(zh) h1, html:lang(zh) h2, html:lang(ja) h1, html:lang(ja) h2{ text-wrap: balance; word-break: auto-phrase; }
+html:lang(zh) .equipo-card::after{ content: "查看详情 →"; }
+html:lang(ja) .equipo-card::after{ content: "詳細を見る →"; }
