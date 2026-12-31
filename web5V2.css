@@ -162,6 +162,21 @@ ul{ list-style: none; margin: 0; padding: 0; }
   border-radius: 999px;
 }
 .nav-cta::after{ display: none; }
+
+/* Botón de idioma: globo + nombre del otro idioma */
+.nav .nav-idioma{
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background .2s ease, color .2s ease;
+}
+.nav .nav-idioma::after{ display: none; }
+.nav .nav-idioma:hover,
+.nav .nav-idioma:focus-visible{ background: #ffffff; color: var(--navy); opacity: 1; }
 .nav-cta:hover{ opacity: .92; }
 
 /* -------------------- CONTENEDOR GENERAL -------------------- */
@@ -1598,8 +1613,11 @@ ul{ list-style: none; margin: 0; padding: 0; }
   .nav{ gap: 16px; flex-wrap: wrap; justify-content: center; width: 100%; }
   .nav a{ font-size: .95rem; }
   .nav-cta{ padding: 8px 14px !important; }
-  /* Idioma (EN/ES) en la esquina, para que el menú siga en una sola línea */
-  .nav .nav-idioma{ position: absolute; top: 14px; right: 6px; padding: 10px; }
+  /* Logo a la izquierda y botón de idioma a la derecha; el menú sigue en una sola línea */
+  .header-inner{ justify-content: flex-start; }
+  .header-left{ height: 52px; }
+  .logo-img{ height: 44px; }
+  .nav .nav-idioma{ position: absolute; top: 17px; right: 14px; padding: 6px 11px; gap: 5px; font-size: .88rem; }
 
   .hero{ min-height: 380px; padding: 0 18px; }
   .hero h1{ font-size: 2.2rem; }
@@ -1745,6 +1763,9 @@ ul{ list-style: none; margin: 0; padding: 0; }
 /* Celulares angostos: el menú cabe en una sola línea */
 @media (max-width: 380px){
   .nav{ gap: 9px; }
+  .logo-img{ height: 40px; }
+  .nav .nav-idioma{ right: 10px; padding: 6px 9px; }
   .nav a{ font-size: .88rem; }
   .nav-cta{ padding: 8px 11px !important; }
 }
+@media (max-width: 340px){ .logo-img{ height: 34px; } }
