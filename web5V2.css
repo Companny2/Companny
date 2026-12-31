@@ -10,8 +10,8 @@
   --blue:        #0a84ff;
   --blue-dark:   #0066d6;
   --wa-logo:     #25d366;  /* verde de WhatsApp: adornos e ícono */
-  --wa:          #0e8543;  /* el mismo verde, oscurecido para que el texto blanco se lea */
-  --wa-dark:     #0a6e37;
+  --wa:          #25d366;  /* verde de los botones: tono elegido por el dueño, no oscurecer */
+  --wa-dark:     #16b84e;
   --bg:          #f4f6f8;
   --surface:     #eef4f6;  /* blanco con un toque sutil del teal de marca (suaviza el contraste) */
   --text:        #103845;  /* texto oscuro con matiz teal */
@@ -1024,7 +1024,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
 .pill-call{ background: linear-gradient(135deg, #0b6bdc, #0058ba); }
 .pill-wa{ background: linear-gradient(135deg, var(--wa), var(--wa-dark)); }
 .pill-ig{ background: linear-gradient(135deg, #c2410c, #d0246b, #6228d7); }
-.pill-map{ background: linear-gradient(135deg, #1d7d3a, #1f63cf); }
+.pill-map{ background: linear-gradient(135deg, #34a853, #4285f4); }
 
 /* -------------------- GALERÍA DE TRABAJOS -------------------- */
 .trabajos{
@@ -1329,7 +1329,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
 }
 
 .resena-btn{
-  background: linear-gradient(135deg, #1d7d3a, #1f63cf);
+  background: linear-gradient(135deg, #34a853, #4285f4);
   color: #ffffff;
   font-weight: 800;
   padding: 14px 24px;
@@ -1754,7 +1754,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
 }
 .tienda-precio{ font-family: var(--font-head); font-size: 1.18rem; font-weight: 800; color: var(--navy); margin-top: 2px; }
 .tienda-comprar{
-  margin-top: auto; text-align: center; background: linear-gradient(135deg, var(--wa), var(--wa-dark));
+  margin-top: auto; text-align: center; background: linear-gradient(135deg, #2ad760, #16b84e);
   color: #ffffff; font-weight: 800; font-size: .85rem; padding: 10px 12px; border-radius: 999px;
   transition: transform .15s ease, opacity .2s ease;
 }
