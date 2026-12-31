@@ -6,6 +6,8 @@ window.PR_IDIOMA = {
     modelo: "例：機器のメーカーと機種",
     falla: "症状を簡単にご記入ください",
     enviado: "メッセージを入力した状態でWhatsAppを開きました。内容を確認して送信してください。", abrir: "開かない場合はこちらをタップしてください。",
+    // Una descripción por foto, de galeria-04.jpg a galeria-23.jpg
+    fotos: ["作業台に並ぶ電子基板と分解した機器の部品", "分解したノートパソコンの前でピンセットに挟んだヒンジ", "色ごとのチューブが付いたプリンターのインク供給部", "ノートパソコンとインク注射器の横に置いた、カバーを開けたCanonプリンター", "バッテリーを取り出して分解したSonyのポータブルスピーカー", "基板が見えるように開けたBoseのサウンドドック", "点検のため分解したBrotherの複合機", "エルドラド・モール内のPanaReparaの店舗入口", "エルドラド・モールの黄色の階の通路", "エルドラド・モール北棟の入口", "店舗へ向かう北棟の通路", "北棟1階の黄色い案内板", "作業台で起動しているMacBook Pro", "カラーのテストページを印刷したCanonプリンター", "カウンターに置いたAndroid TVボックス", "ノートパソコンとマザーボードを載せた高度診断の案内", "カラーのテストページを印刷したEpsonプリンター", "箱入りのFire TV Stick 4K Max", "箱入りのRoku Streaming Stick HD", "箱入りのRoku Express 4K+"],
     fotoAlt: "パナマシティのPanaReparaで行った修理",
     verFoto: "写真を見る ",
     mensaje: d => "PanaRepara ご担当者様 / Hola, PanaRepara." + '\n\n' +

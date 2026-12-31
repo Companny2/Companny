@@ -4,6 +4,8 @@ window.PR_IDIOMA = {
     marca: 'Select a brand', usar: 'Use in my message →',
     modelo: 'Example: brand and model of your device', falla: 'Briefly describe the problem',
     enviado: 'WhatsApp is open with your message. Review it and tap send.', abrir: 'Did not open? Tap here.',
+    // Una descripción por foto, de galeria-04.jpg a galeria-23.jpg
+    fotos: ["Workshop table with circuit boards and parts from devices being repaired", "Laptop hinge held with tweezers in front of an open laptop", "Printer ink system with colored tubes", "Open Canon printer next to a laptop and ink syringes", "Sony portable speaker taken apart with its battery", "Bose sound dock opened to show its circuit board", "Brother all-in-one printer taken apart for inspection", "PanaRepara storefront in the El Dorado Mall", "Yellow Level hallway in the El Dorado Mall", "Entrance to the North Building of the El Dorado Mall", "Hallway inside the North Building on the way to the shop", "Yellow sign for the North Building, Level 1", "MacBook Pro turned on at the workshop table", "Canon printer with a color test page", "Android TV box on the counter", "Advanced diagnostics poster showing a laptop and its motherboard", "Epson printer with color test pages", "Fire TV Stick 4K Max in its box", "Roku Streaming Stick HD in its box", "Roku Express 4K+ in its box"],
     fotoAlt: 'Repair job done at PanaRepara in Panama City, Panama', verFoto: 'View photo ',
     mensaje: d => 'Hello PanaRepara.\n\n' +
       `Service: ${d.equipo || 'Not specified'}\n` +

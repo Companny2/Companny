@@ -4,9 +4,10 @@
   python3 _herramientas/generar.py
 
 - en|zh|ja/product/CODIGO.html : ficha de cada producto (nombres en en|zh|ja/productos.json)
-- producto/CODIGO.html         : solo agrega o actualiza el menú de idiomas y los hreflang; no toca textos ni precios
+- producto/CODIGO.html         : agrega o actualiza el menú de idiomas, los hreflang, la ruta de navegación y el consejo de compra
 - en|zh|ja/contact/index.html  : página de enlaces de contacto, a partir de contacto/index.html
-- sitemap.xml                  : fichas de producto con sus cuatro idiomas
+- tienda/, en|zh|ja/shop/      : páginas de la tienda por categoría (textos en catalogo.py)
+- sitemap.xml                  : fichas, tienda y contacto con sus cuatro idiomas
 
 El precio y el código salen siempre de productos.json. Se puede ejecutar las veces que haga falta.
 Las carpetas que empiezan con "_" no se publican en GitHub Pages.
@@ -15,6 +16,10 @@ import html, json, re, sys
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogo
 
 RAIZ = Path(__file__).resolve().parent.parent
 WEB = 'https://panarepara.com/'
@@ -71,6 +76,8 @@ def hreflang(rutas):
 
 def corto(n):
     """Primera parte del nombre, para el título de la pestaña y Google"""
+    for q in (' – Clearance', ' – 清仓', ' – 在庫処分'):   # sin esto el título repite el del producto normal
+        if n.endswith(q): return corto(n[:-len(q)]) + q
     s = n.split(' – ')[0]
     if len(s) < 20: s = ' – '.join(n.split(' – ')[:2])
     return s if len(s) <= 70 else re.sub(r'[,，\s][^,，\s]*$', '', s[:70])
@@ -111,7 +118,7 @@ def ficha(l, p, nombre, base):
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1).replace('</', '<\\/')}
 </script>
-<link rel="stylesheet" href="../../producto.css?v=1">
+<link rel="stylesheet" href="../../producto.css?v=2">
 </head>
 <body>
 <header class="top"><a class="marca" href="../" aria-label="{t['inicio']}">PANA<span class="accent">REPARA</span></a>{menu(l, sel)}</header>
@@ -140,7 +147,8 @@ def ficha_es(s, arch):
     rutas = {k: ruta_ficha(k, arch) for k in IDIOMAS}
     s = re.sub(r'<link rel="alternate" hreflang="[^>]*>\n', '', s)
     s = re.sub(r'(<link rel="canonical"[^>]*>\n)', lambda m: m[1] + hreflang(rutas) + '\n', s, count=1)
-    s = re.sub(r'<style>.*?</style>', '<link rel="stylesheet" href="../producto.css?v=1">', s, count=1, flags=re.S)
+    s = re.sub(r'<style>.*?</style>', '<link rel="stylesheet" href="../producto.css?v=2">', s, count=1, flags=re.S)
+    s = s.replace('producto.css?v=1"', 'producto.css?v=2"')
     sel = menu('es', {k: '../' + r for k, r in rutas.items()})
     s = re.sub(r'<(?:div|header) class="top">.*?</(?:div|header)>\n(?=<(?:div|main) class="wrap">)',
                lambda m: f'<header class="top"><a class="marca" href="../" aria-label="PanaRepara — inicio">PANA<span class="accent">REPARA</span></a>{sel}</header>\n', s, count=1, flags=re.S)
@@ -150,24 +158,24 @@ def ficha_es(s, arch):
     return s
 
 CONTACTO = {
- 'en': [('PanaRepara | Contacto', 'PanaRepara | Contact'),
-  ('Escríbenos por WhatsApp, síguenos en Instagram, visita la web o llega a PanaRepara en el Centro Comercial El Dorado, Panamá.', 'Message us on WhatsApp, follow us on Instagram, visit our website or find PanaRepara at Centro Comercial El Dorado, Panama City, Panama.'),
+ 'en': [('Contacto y Ubicación | PanaRepara, El Dorado, Panamá', 'Contact & Directions | PanaRepara, Panama City, Panama'),
+  ('WhatsApp y teléfono +507 6032-2222. Centro Comercial El Dorado, Torre Norte, Nivel Amarillo, local 52A, Ciudad de Panamá. Lunes a sábado, 9:00 am a 6:00 pm.', 'Message us in English on WhatsApp or call +507 6032-2222. El Dorado Mall, Torre Norte, Nivel Amarillo, Unit 52A, Panama City, Panama. Mon to Sat, 9 am to 6 pm.'),
   ('Electrónica avanzada y microsoldadura. WhatsApp, Instagram, web y ubicación.', 'Advanced electronics and microsoldering. WhatsApp, Instagram, website and location.'),
-  ('Electrónica avanzada y microsoldadura', 'Advanced electronics and microsoldering'), ('¿Cómo quieres contactarnos?', 'How would you like to contact us?'),
+  ('Electrónica avanzada y microsoldadura', 'Advanced electronics and microsoldering'), ('Contacto y ubicación de PanaRepara', 'Contact and directions to PanaRepara'), ('Local 52A, Ciudad de Panamá<br>', 'Local 52A, Panama City, Panama<br>'),
   ('Hola%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n', quote('Hello, I would like to ask about a repair. (English website)', safe='')),
   ('· Escríbenos', '· Message us'), ('Nuestra web', 'Our website'), ('>Ubicación<', '>Location<'), ('Abrir en Maps', 'Open in Maps'),
   ('Lunes a sábado', 'Monday to Saturday'), ('Logo de PanaRepara', 'PanaRepara logo')],
- 'zh': [('PanaRepara | Contacto', 'PanaRepara | 联系我们'),
-  ('Escríbenos por WhatsApp, síguenos en Instagram, visita la web o llega a PanaRepara en el Centro Comercial El Dorado, Panamá.', '通过 WhatsApp 联系我们、关注 Instagram、访问网站，或前往巴拿马城 Centro Comercial El Dorado 的 PanaRepara。'),
+ 'zh': [('Contacto y Ubicación | PanaRepara, El Dorado, Panamá', '联系方式和地址 | PanaRepara 巴拿马城维修店'),
+  ('WhatsApp y teléfono +507 6032-2222. Centro Comercial El Dorado, Torre Norte, Nivel Amarillo, local 52A, Ciudad de Panamá. Lunes a sábado, 9:00 am a 6:00 pm.', 'WhatsApp 和电话 +507 6032-2222，可发中文消息。地址：巴拿马城 Centro Comercial El Dorado，Torre Norte，Nivel Amarillo，Local 52A。周一至周六 9:00–18:00。'),
   ('Electrónica avanzada y microsoldadura. WhatsApp, Instagram, web y ubicación.', '精密电子维修与微焊接。WhatsApp、Instagram、网站和地址。'),
-  ('Electrónica avanzada y microsoldadura', '精密电子维修与微焊接'), ('¿Cómo quieres contactarnos?', '您想通过哪种方式联系我们？'),
+  ('Electrónica avanzada y microsoldadura', '精密电子维修与微焊接'), ('Contacto y ubicación de PanaRepara', 'PanaRepara 联系方式和地址'), ('Local 52A, Ciudad de Panamá<br>', 'Local 52A, 巴拿马城<br>'),
   ('Hola%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n', quote('您好，我想咨询维修。\nHola, quiero consultar por una reparación.\n(Sitio web en chino)', safe='')),
   ('· Escríbenos', '· 发送消息'), ('Nuestra web', '我们的网站'), ('>Ubicación<', '>地址<'), ('Abrir en Maps', '在地图中打开'),
   ('Lunes a sábado', '周一至周六'), ('9:00 am – 6:00 pm', '9:00–18:00'), ('Logo de PanaRepara', 'PanaRepara 标志')],
- 'ja': [('PanaRepara | Contacto', 'PanaRepara | お問い合わせ'),
-  ('Escríbenos por WhatsApp, síguenos en Instagram, visita la web o llega a PanaRepara en el Centro Comercial El Dorado, Panamá.', 'WhatsAppでのお問い合わせ、Instagram、ウェブサイト、パナマシティのCentro Comercial El Dorado内にあるPanaReparaの場所をご案内します。'),
+ 'ja': [('Contacto y Ubicación | PanaRepara, El Dorado, Panamá', 'お問い合わせ・アクセス | PanaRepara パナマシティ'),
+  ('WhatsApp y teléfono +507 6032-2222. Centro Comercial El Dorado, Torre Norte, Nivel Amarillo, local 52A, Ciudad de Panamá. Lunes a sábado, 9:00 am a 6:00 pm.', 'WhatsApp・電話 +507 6032-2222。パナマシティのCentro Comercial El Dorado、Torre Norte、Nivel Amarillo、Local 52A。月〜土 9:00〜18:00。日本語のメッセージも送れます。'),
   ('Electrónica avanzada y microsoldadura. WhatsApp, Instagram, web y ubicación.', '高度な電子機器修理とマイクロはんだ付け。WhatsApp、Instagram、ウェブサイト、所在地。'),
-  ('Electrónica avanzada y microsoldadura', '高度な電子機器修理とマイクロはんだ付け'), ('¿Cómo quieres contactarnos?', 'お問い合わせ方法をお選びください'),
+  ('Electrónica avanzada y microsoldadura', '高度な電子機器修理とマイクロはんだ付け'), ('Contacto y ubicación de PanaRepara', 'PanaReparaへのお問い合わせ・アクセス'), ('Local 52A, Ciudad de Panamá<br>', 'Local 52A, パナマシティ<br>'),
   ('Hola%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n', quote('こんにちは。修理について相談したいです。\nHola, quiero consultar por una reparación.\n(Sitio web en japonés)', safe='')),
   ('· Escríbenos', '· メッセージを送る'), ('Nuestra web', 'ウェブサイト'), ('>Ubicación<', '>所在地<'), ('Abrir en Maps', 'マップで開く'),
   ('Lunes a sábado', '月曜〜土曜'), ('9:00 am – 6:00 pm', '9:00〜18:00'), ('Logo de PanaRepara', 'PanaReparaのロゴ')],
@@ -180,10 +188,13 @@ def contactos():
     # el logo iba incrustado en el HTML (el mismo archivo que contacto/logo.png)
     s = re.sub(r'<img class="logo" src="data:[^"]*"[^>]*>', '<img class="logo" src="logo.png" alt="Logo de PanaRepara" width="900" height="202">', s)
     if 'producto.css' not in s:
-        s = s.replace('<style>', '<link rel="stylesheet" href="../producto.css?v=1">\n<style>', 1)
+        s = s.replace('<style>', '<link rel="stylesheet" href="../producto.css?v=2">\n<style>', 1)
         s = s.replace('</body>', '<script src="../idioma.js?v=2" defer></script>\n</body>')
     s = s.replace('<div class="wrap">', '<main class="wrap">').replace('</div>\n<script', '</main>\n<script')
     s = re.sub(r'<body[^>]*>\n(?:<header.*?</header>\n)?', lambda m: '<body class="contacto">\n<header class="top solo-idioma">' + menu('es', {k: '../' + r for k, r in rutas.items()}) + '</header>\n', s, count=1, flags=re.S)
+    s = re.sub(r'<link rel="alternate" hreflang="[^>]*>\n', '', s)
+    s = re.sub(r'(<link rel="canonical"[^>]*>\n)', lambda m: m[1] + hreflang(rutas) + '\n', s, count=1)
+    s = s.replace('producto.css?v=1"', 'producto.css?v=2"')
     f.write_text(s, 'utf-8')
     for l, reglas in CONTACTO.items():
         x = s
@@ -193,7 +204,8 @@ def contactos():
         x = x.replace('lang="es-PA"', f'lang="{IDIOMAS[l][0]}"', 1)
         x = re.sub(r'(<header class="top solo-idioma">).*?(</header>)', lambda m: m[1] + menu(l, {k: '../../' + r for k, r in rutas.items()}) + m[2], x, flags=re.S)
         x = x.replace('src="logo.png"', 'src="../../contacto/logo.png"').replace('"../images/', '"../../images/').replace('"../producto.css', '"../../producto.css').replace('"../idioma.js', '"../../idioma.js')
-        x = x.replace(WEB + 'contacto/', WEB + rutas[l]).replace(f'href="{WEB}"', f'href="{WEB}{l}/"').replace('<span>panarepara.com</span>', f'<span>panarepara.com/{l}</span>')
+        x = x.replace(f'<link rel="canonical" href="{WEB}contacto/">', f'<link rel="canonical" href="{WEB}{rutas[l]}">').replace(f'og:url" content="{WEB}contacto/"', f'og:url" content="{WEB}{rutas[l]}"').replace(f'"url": "{WEB}contacto/"', f'"url": "{WEB}{rutas[l]}"')
+        x = x.replace('"inLanguage": "es"', f'"inLanguage": "{IDIOMAS[l][0]}"').replace(f'href="{WEB}"', f'href="{WEB}{l}/"').replace('<span>panarepara.com</span>', f'<span>panarepara.com/{l}</span>')
         d = RAIZ / rutas[l]
         d.mkdir(parents=True, exist_ok=True)
         (d / 'index.html').write_text(x, 'utf-8')
@@ -202,9 +214,13 @@ def sitemap(archivos):
     f = RAIZ / 'sitemap.xml'
     s = f.read_text('utf-8').replace('zh-Hans', 'zh-CN')
     fechas = dict(re.findall(r'<url><loc>([^<]+/(?:producto|product)/[^<]+)</loc><lastmod>([^<]+)', s))
-    s = re.sub(r'  <url><loc>[^<]+/(?:producto|product)/.*?</url>\n', '', s)
+    previas = dict(re.findall(r'<url><loc>([^<]+)</loc><lastmod>([^<]+)', s))
+    s = re.sub(r'  <url><loc>[^<]+/(?:producto|product|tienda|shop|contacto|contact)/.*?</url>\n', '', s)
     hoy, filas = date.today().isoformat(), []
     nuevas = not any('/en/product/' in u for u in fechas)
+    for rutas in [{k: catalogo.ruta(k, c) for k in IDIOMAS} for c in catalogo.RUTA] + [{'es': 'contacto/', 'en': 'en/contact/', 'zh': 'zh/contact/', 'ja': 'ja/contact/'}]:
+        alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{WEB}{r}"/>' for h, r in [(IDIOMAS[k][0], r) for k, r in rutas.items()] + [('x-default', rutas['es'])])
+        filas += [f'  <url><loc>{WEB}{r}</loc><lastmod>{previas.get(WEB + r, hoy)}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>{alt}</url>\n' for r in rutas.values()]
     for a in archivos:
         rutas = {k: ruta_ficha(k, a) for k in IDIOMAS}
         alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{WEB}{r}"/>' for h, r in [(IDIOMAS[k][0], r) for k, r in rutas.items()] + [('x-default', rutas['es'])])
@@ -216,6 +232,8 @@ def sitemap(archivos):
 def main():
     productos = json.loads((RAIZ / 'productos.json').read_text('utf-8'))
     faltan, archivos = [], []
+    nombres_en = json.loads((RAIZ / 'en/productos.json').read_text('utf-8'))
+    titulos, todos = {l: {} for l in IDIOMAS}, {'en': nombres_en}
     for l in ('en', 'zh', 'ja'):
         nombres = json.loads((RAIZ / l / 'productos.json').read_text('utf-8'))
         destino = RAIZ / l / 'product'
@@ -228,11 +246,16 @@ def main():
             if not n:
                 faltan.append(f'{l}: {p["codigo"]}')
                 n = p['nombre']
-            (destino / arch).write_text(ficha(l, p, n, base), 'utf-8')
+            titulos[l][p['codigo']] = corto(n)
+            dir_ = ruta_ficha(l, arch)
+            (destino / arch).write_text(catalogo.en_ficha(ficha(l, p, n, base), l, p, nombres_en[p['codigo']], dir_, corto(n)), 'utf-8')
             if l == 'en': archivos.append(arch)
-    for a in archivos:
+    for p, a in zip(productos, archivos):
         f = RAIZ / 'producto' / a
-        f.write_text(ficha_es(f.read_text('utf-8'), a), 'utf-8')
+        s = ficha_es(f.read_text('utf-8'), a)
+        c = titulos['es'][p['codigo']] = html.unescape(re.search(r'<title>(.*?)</title>', s)[1]).split(' | ')[0]
+        f.write_text(catalogo.en_ficha(s, 'es', p, nombres_en[p['codigo']], ruta_ficha('es', a), c), 'utf-8')
+    catalogo.paginas(productos, todos, titulos, ruta_ficha)
     contactos()
     sitemap(archivos)
     print(f'{len(archivos)} productos en 4 idiomas')

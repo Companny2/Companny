@@ -6,6 +6,8 @@ window.PR_IDIOMA = {
     modelo: "例如：设备的品牌和型号",
     falla: "请简单描述故障",
     enviado: "已打开 WhatsApp 并填好消息，请检查后点击发送。", abrir: "没有打开？请点击这里。",
+    // Una descripción por foto, de galeria-04.jpg a galeria-23.jpg
+    fotos: ["维修台上的电路板和拆开的设备零件", "用镊子夹住的笔记本转轴，后面是拆开的笔记本电脑", "打印机供墨系统和彩色墨管", "拆开的佳能打印机，旁边是笔记本电脑和墨水注射器", "拆开的索尼便携音箱和电池", "拆开的 Bose 音箱底座和电路板", "检修中拆开的兄弟多功能打印机", "El Dorado 购物中心内的 PanaRepara 店面", "El Dorado 购物中心黄色楼层走廊", "El Dorado 购物中心北楼入口", "通往店铺的北楼内部走廊", "北楼一层的黄色指示牌", "维修台上已开机的 MacBook Pro", "佳能打印机和彩色测试页", "柜台上的安卓电视盒", "专业检测海报，图中是笔记本电脑和主板", "爱普生打印机和彩色测试页", "盒装 Fire TV Stick 4K Max", "盒装 Roku Streaming Stick HD", "盒装 Roku Express 4K+"],
     fotoAlt: "PanaRepara 在巴拿马城完成的维修",
     verFoto: "查看照片 ",
     mensaje: d => "您好 PanaRepara。/ Hola, PanaRepara." + '\n\n' +
