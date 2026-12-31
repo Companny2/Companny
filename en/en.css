@@ -43,3 +43,13 @@ p{ text-wrap: pretty; }
 /* Celular: el menú en japonés es más largo y debe caber en una sola línea */
 @media (max-width: 480px){ html:lang(ja) .nav{ gap: 10px; } html:lang(ja) .nav a{ font-size: .84rem; } html:lang(ja) .nav-cta{ padding: 8px 10px !important; } }
 @media (max-width: 380px){ html:lang(ja) .nav{ gap: 6px; } html:lang(ja) .nav a{ font-size: .74rem; } }
+
+/* Tienda por categoría */
+.miga + .tienda-cab{ padding-top: 24px; }
+.fallas-en h3 a{ color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+.fallas-en li a{ color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.enlace-servicio{ margin: 22px 0 0; }
+.enlace-servicio a, .bloque-en p a, .bloque-en > p a{ text-decoration: underline; text-underline-offset: 3px; }
+.enlace-servicio a{ font-weight: 700; }
+#laptops > h2{ text-align: center; }
+#laptops .enlace-servicio{ text-align: center; }

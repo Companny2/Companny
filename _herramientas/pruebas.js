@@ -26,6 +26,9 @@ const ruta = {
   contacto: l => (l === 'es' ? '/contacto/' : `/${l}/contact/`)
 };
 SERV.forEach(([es, x]) => { ruta[x] = l => (l === 'es' ? `/${es}/` : `/${l}/${x}-repair/`); });
+const TIENDA = { '': ['', ''], baterias: ['baterias-para-laptop/', 'laptop-batteries/'], tintas: ['tintas/', 'ink/'] };
+Object.entries(TIENDA).forEach(([k, [a, b]]) => { ruta['tienda ' + k] = l => (l === 'es' ? `/tienda/${a}` : `/${l}/shop/${b}`); });
+const GUIAS = ['laptop-no-enciende', 'laptop-no-carga', 'mantenimiento-de-laptop'];  // solo en español
 FICHAS.forEach(c => { ruta['ficha ' + c] = l => (l === 'es' ? `/producto/${c}.html` : `/${l}/product/${c}.html`); });
 
 const FALLA = { es: 'No enciende: ¿cuánto cuesta? 100% ñ & #1', en: 'It won\'t turn on & beeps #2 (100%)', zh: '无法开机，充电灯闪烁。\n第二行 & 100%', ja: '電源が入りません。ランプが点滅します。\n２行目 & 100%' };
@@ -67,8 +70,8 @@ const ok = (c, m) => { if (c) bien++; else { mal.push(m); console.log('  FALLO',
   /* 1. Presentación de cada página en cuatro tamaños */
   if (parte('presentacion')) for (const [w, h, n] of [[320, 640, 'celular pequeño'], [390, 844, 'celular'], [768, 1024, 'tablet'], [1366, 768, 'computadora']].filter(t => !process.env.ANCHO || process.env.ANCHO === String(t[0]))) {
     const c = await contexto(w, h);
-    await Promise.all(L.map(async l => { for (const x in ruta) {
-      const e = `${n} ${l} ${x}`, p = await abrir(c, ruta[x](l), e);
+    await Promise.all(L.map(async l => { for (const x of [...Object.keys(ruta), ...(l === 'es' ? GUIAS : [])]) {
+      const e = `${n} ${l} ${x}`, p = await abrir(c, ruta[x] ? ruta[x](l) : `/${x}/`, e);
       if (x === 'inicio') await p.waitForSelector('.tienda-card');
       ok(await p.evaluate(() => document.documentElement.lang) === HTML[l], `${e}: idioma del documento`);
       if (x === 'inicio') { // con el formulario y las pestañas abiertos

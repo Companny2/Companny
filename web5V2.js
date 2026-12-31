@@ -31,6 +31,8 @@ document.addEventListener('DOMContentLoaded', () => {
     marca: 'Selecciona una marca', usar: 'Usar en mi mensaje →',
     modelo: 'Ejemplo: marca y modelo del equipo', falla: 'Describe brevemente la falla que presenta',
     enviado: 'Abrimos WhatsApp con tu mensaje. Revísalo y presiona enviar.', abrir: 'Si no se abrió, toca aquí.',
+    // Una descripción por foto, de galeria-04.jpg a galeria-23.jpg
+    fotos: ["Mesa del taller con tarjetas electrónicas y piezas de equipos desarmados", "Bisagra de laptop sujeta con pinzas frente a una laptop abierta", "Sistema de tinta de una impresora con mangueras de colores", "Impresora Canon abierta junto a una laptop y jeringas de tinta", "Bocina portátil Sony desarmada con su batería", "Base de sonido Bose abierta con su tarjeta electrónica", "Impresora Brother multifunción desarmada durante una revisión", "Entrada del local de PanaRepara en el Centro Comercial El Dorado", "Pasillo del Nivel Amarillo del Centro Comercial El Dorado", "Entrada al Edificio Norte del Centro Comercial El Dorado", "Pasillo interior del Edificio Norte camino al local", "Letrero amarillo de Edificio Norte, Nivel 1", "MacBook Pro encendida sobre la mesa del taller", "Impresora Canon con una hoja de prueba de colores", "Caja para TV con Android en el mostrador", "Anuncio de diagnóstico avanzado con una laptop y su tarjeta madre", "Impresora Epson con páginas de prueba de color", "Fire TV Stick 4K Max en su caja", "Roku Streaming Stick HD en su caja", "Roku Express 4K+ en su caja"],
     fotoAlt: 'Trabajo de reparación realizado en PanaRepara', verFoto: 'Ver foto ',
     mensaje: d => 'Hola, PanaRepara.\n\n' +
       `Servicio seleccionado: ${d.equipo || 'No especificado'}\n` +
@@ -313,7 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
       slide.className = 'slide' + (slides.length === 0 ? ' active' : '');
       const img = document.createElement('img');
       img.src = RAIZ + 'images/galeria-' + String(i).padStart(2, '0') + '.jpg';
-      img.alt = T.fotoAlt;
+      img.alt = T.fotos[i - 4] || T.fotoAlt;
       img.loading = slides.length < 2 ? 'eager' : 'lazy';
       img.decoding = 'async';
       slide.appendChild(img);
