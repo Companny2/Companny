@@ -19,4 +19,4 @@ Esta carpeta no forma parte del sitio.
 
 Están en `catalogo.py`, con título, descripción e introducción propios en cada idioma. No se traducen palabra por palabra: cada idioma usa las palabras que busca su público.
 
-Las guías `laptop-no-enciende`, `laptop-no-carga` y `mantenimiento-de-laptop` existen solo en español. Su menú de idiomas lleva a la página de laptops de cada idioma.
+Las guías `cambio-de-pantalla-de-laptop`, `laptop-no-enciende`, `laptop-no-carga` y `mantenimiento-de-laptop` existen solo en español. Su menú de idiomas lleva a la página de laptops de cada idioma.

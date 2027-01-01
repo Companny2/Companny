@@ -28,7 +28,7 @@ const ruta = {
 SERV.forEach(([es, x]) => { ruta[x] = l => (l === 'es' ? `/${es}/` : `/${l}/${x}-repair/`); });
 const TIENDA = { '': ['', ''], baterias: ['baterias-para-laptop/', 'laptop-batteries/'], tintas: ['tintas/', 'ink/'] };
 Object.entries(TIENDA).forEach(([k, [a, b]]) => { ruta['tienda ' + k] = l => (l === 'es' ? `/tienda/${a}` : `/${l}/shop/${b}`); });
-const GUIAS = ['laptop-no-enciende', 'laptop-no-carga', 'mantenimiento-de-laptop'];  // solo en español
+const GUIAS = ['cambio-de-pantalla-de-laptop', 'laptop-no-enciende', 'laptop-no-carga', 'mantenimiento-de-laptop'];  // solo en español
 FICHAS.forEach(c => { ruta['ficha ' + c] = l => (l === 'es' ? `/producto/${c}.html` : `/${l}/product/${c}.html`); });
 
 const FALLA = { es: 'No enciende: ¿cuánto cuesta? 100% ñ & #1', en: 'It won\'t turn on & beeps #2 (100%)', zh: '无法开机，充电灯闪烁。\n第二行 & 100%', ja: '電源が入りません。ランプが点滅します。\n２行目 & 100%' };
