@@ -159,26 +159,26 @@ def ficha_es(s, arch):
 
 CONTACTO = {
  'en': [('Contacto y Ubicación | PanaRepara, El Dorado, Panamá', 'Contact & Directions | PanaRepara, Panama City, Panama'),
-  ('WhatsApp y teléfono +507 6032-2222. Centro Comercial El Dorado, Torre Norte, Nivel Amarillo, local 52A, Ciudad de Panamá. Lunes a sábado, 9:00 am a 6:00 pm.', 'Message us in English on WhatsApp or call +507 6032-2222. El Dorado Mall, Torre Norte, Nivel Amarillo, Unit 52A, Panama City, Panama. Mon to Sat, 9 am to 6 pm.'),
+  ('WhatsApp y teléfono +507 6032-2222. Centro Comercial El Dorado, Torre Norte, Nivel Amarillo, local 52A, Ciudad de Panamá. Lunes a sábado, 10:30 am a 7:00 pm.', 'Message us in English on WhatsApp or call +507 6032-2222. El Dorado Mall, Torre Norte, Nivel Amarillo, Unit 52A, Panama City, Panama. Mon to Sat, 10:30 am to 7 pm.'),
   ('Electrónica avanzada y microsoldadura. WhatsApp, Instagram, web y ubicación.', 'Advanced electronics and microsoldering. WhatsApp, Instagram, website and location.'),
   ('Electrónica avanzada y microsoldadura', 'Advanced electronics and microsoldering'), ('Contacto y ubicación de PanaRepara', 'Contact and directions to PanaRepara'), ('Local 52A, Ciudad de Panamá<br>', 'Local 52A, Panama City, Panama<br>'),
   ('Hola%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n', quote('Hello, I would like to ask about a repair. (English website)', safe='')),
   ('· Escríbenos', '· Message us'), ('Nuestra web', 'Our website'), ('>Ubicación<', '>Location<'), ('Abrir en Maps', 'Open in Maps'),
   ('Lunes a sábado', 'Monday to Saturday'), ('Logo de PanaRepara', 'PanaRepara logo')],
  'zh': [('Contacto y Ubicación | PanaRepara, El Dorado, Panamá', '联系方式和地址 | PanaRepara 巴拿马城维修店'),
-  ('WhatsApp y teléfono +507 6032-2222. Centro Comercial El Dorado, Torre Norte, Nivel Amarillo, local 52A, Ciudad de Panamá. Lunes a sábado, 9:00 am a 6:00 pm.', 'WhatsApp 和电话 +507 6032-2222，可发中文消息。地址：巴拿马城 Centro Comercial El Dorado，Torre Norte，Nivel Amarillo，Local 52A。周一至周六 9:00–18:00。'),
+  ('WhatsApp y teléfono +507 6032-2222. Centro Comercial El Dorado, Torre Norte, Nivel Amarillo, local 52A, Ciudad de Panamá. Lunes a sábado, 10:30 am a 7:00 pm.', 'WhatsApp 和电话 +507 6032-2222，可发中文消息。地址：巴拿马城 Centro Comercial El Dorado，Torre Norte，Nivel Amarillo，Local 52A。周一至周六 10:30–19:00。'),
   ('Electrónica avanzada y microsoldadura. WhatsApp, Instagram, web y ubicación.', '精密电子维修与微焊接。WhatsApp、Instagram、网站和地址。'),
   ('Electrónica avanzada y microsoldadura', '精密电子维修与微焊接'), ('Contacto y ubicación de PanaRepara', 'PanaRepara 联系方式和地址'), ('Local 52A, Ciudad de Panamá<br>', 'Local 52A, 巴拿马城<br>'),
   ('Hola%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n', quote('您好，我想咨询维修。\nHola, quiero consultar por una reparación.\n(Sitio web en chino)', safe='')),
   ('· Escríbenos', '· 发送消息'), ('Nuestra web', '我们的网站'), ('>Ubicación<', '>地址<'), ('Abrir en Maps', '在地图中打开'),
-  ('Lunes a sábado', '周一至周六'), ('9:00 am – 6:00 pm', '9:00–18:00'), ('Logo de PanaRepara', 'PanaRepara 标志')],
+  ('Lunes a sábado', '周一至周六'), ('10:30 am – 7:00 pm', '10:30–19:00'), ('Logo de PanaRepara', 'PanaRepara 标志')],
  'ja': [('Contacto y Ubicación | PanaRepara, El Dorado, Panamá', 'お問い合わせ・アクセス | PanaRepara パナマシティ'),
-  ('WhatsApp y teléfono +507 6032-2222. Centro Comercial El Dorado, Torre Norte, Nivel Amarillo, local 52A, Ciudad de Panamá. Lunes a sábado, 9:00 am a 6:00 pm.', 'WhatsApp・電話 +507 6032-2222。パナマシティのCentro Comercial El Dorado、Torre Norte、Nivel Amarillo、Local 52A。月〜土 9:00〜18:00。日本語のメッセージも送れます。'),
+  ('WhatsApp y teléfono +507 6032-2222. Centro Comercial El Dorado, Torre Norte, Nivel Amarillo, local 52A, Ciudad de Panamá. Lunes a sábado, 10:30 am a 7:00 pm.', 'WhatsApp・電話 +507 6032-2222。パナマシティのCentro Comercial El Dorado、Torre Norte、Nivel Amarillo、Local 52A。月〜土 10:30〜19:00。日本語のメッセージも送れます。'),
   ('Electrónica avanzada y microsoldadura. WhatsApp, Instagram, web y ubicación.', '高度な電子機器修理とマイクロはんだ付け。WhatsApp、Instagram、ウェブサイト、所在地。'),
   ('Electrónica avanzada y microsoldadura', '高度な電子機器修理とマイクロはんだ付け'), ('Contacto y ubicación de PanaRepara', 'PanaReparaへのお問い合わせ・アクセス'), ('Local 52A, Ciudad de Panamá<br>', 'Local 52A, パナマシティ<br>'),
   ('Hola%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n', quote('こんにちは。修理について相談したいです。\nHola, quiero consultar por una reparación.\n(Sitio web en japonés)', safe='')),
   ('· Escríbenos', '· メッセージを送る'), ('Nuestra web', 'ウェブサイト'), ('>Ubicación<', '>所在地<'), ('Abrir en Maps', 'マップで開く'),
-  ('Lunes a sábado', '月曜〜土曜'), ('9:00 am – 6:00 pm', '9:00〜18:00'), ('Logo de PanaRepara', 'PanaReparaのロゴ')],
+  ('Lunes a sábado', '月曜〜土曜'), ('10:30 am – 7:00 pm', '10:30〜19:00'), ('Logo de PanaRepara', 'PanaReparaのロゴ')],
 }
 
 def contactos():
