@@ -19,7 +19,7 @@ WEB = 'https://panarepara.com/'
 COD = {'es': 'es', 'en': 'en', 'zh': 'zh-CN', 'ja': 'ja'}
 SERV = {'laptop': 'reparacion-de-laptops', 'macbook': 'reparacion-de-macbook', 'tv': 'reparacion-de-televisores',
         'printer': 'reparacion-de-impresoras', 'bose-speaker': 'reparacion-de-bocinas-bose'}
-GUIAS = ['laptop-no-enciende', 'laptop-no-carga', 'mantenimiento-de-laptop']   # solo en español, a propósito
+GUIAS = ['cambio-de-pantalla-de-laptop', 'laptop-no-enciende', 'laptop-no-carga', 'mantenimiento-de-laptop']   # solo en español, a propósito
 fallos, avisos, total = [], [], 0
 
 def ok(cond, msg):
